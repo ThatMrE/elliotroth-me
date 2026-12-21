@@ -29,6 +29,9 @@
     return p[1] ? M[(+p[1] - 1) % 12] + ' ' + p[0] : p[0];
   }
   function yearOf(s) { return s ? +String(s).split('-')[0] : null; }
+  function prefersReduced() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
 
   /* ---------- org marks ----------
@@ -75,7 +78,7 @@
 
     var linkHtml = (p.links || []).map(function (l) {
       var u = safeUrl(l.url);
-      return u ? '<li><a href="' + esc(u) + '" rel="noopener">' + esc(l.label) + '</a></li>' : '';
+      return u ? '<li><a href="' + esc(u) + '" rel="noopener noreferrer">' + esc(l.label) + '</a></li>' : '';
     }).join('');
     if (p.email) linkHtml += '<li><a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a></li>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-bind="links"]'), function (n) { n.innerHTML = linkHtml; });
@@ -150,7 +153,7 @@
     var yTicks = [0, 25, 50, 75, 100];
 
     host.innerHTML =
-      '<svg viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="Impact of each role over time, ' + minY + ' to ' + maxY + '">'
+      '<svg viewBox="0 0 ' + VW + ' ' + VH + '" width="' + VW + '" height="' + VH + '" role="img" aria-label="Impact of each role over time, ' + minY + ' to ' + maxY + '">'
       + '<defs><clipPath id="revealClip"><rect id="revealRect" x="0" y="0" width="' + VW + '" height="' + VH + '"/></clipPath></defs>'
       + yTicks.map(function (v) {
           return '<line class="grid-line" x1="' + PL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (VW - PR) + '" y2="' + Y(v).toFixed(1) + '"/>'
@@ -276,7 +279,7 @@
     var li = document.querySelector('.role[data-id="' + CSS.escape(id) + '"]');
     if (!li) return;
     if (!li.classList.contains('is-open')) li.querySelector('.role__btn').click();
-    li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    li.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
   }
 
   /* ---------- roles ---------- */
@@ -291,7 +294,7 @@
       var when = monthYear(r.start) + ' — ' + (r.end ? monthYear(r.end) : 'now');
       var url = safeUrl(r.url);
       return '<li class="role' + (r.current ? ' is-current' : '') + '" data-id="' + esc(r.id) + '">'
-        + '<h3 style="margin:0"><button class="role__btn" type="button" aria-expanded="false" aria-controls="panel-' + esc(r.id) + '">'
+        + '<h3><button class="role__btn" type="button" aria-expanded="false" aria-controls="panel-' + esc(r.id) + '">'
         + '<span class="role__when">' + esc(when) + '</span>'
         + '<span class="role__id">' + orgMark(r.org, r.logo) + '<span><span class="role__org">' + esc(r.org) + '</span><span class="role__role">' + esc(r.role) + '</span></span></span>'
         + '<span class="role__kind">' + esc(r.kind) + '</span>'
@@ -300,7 +303,7 @@
         + '<p>' + esc(r.tagline) + '</p>'
         + '<ul>' + (r.highlights || []).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>'
         + '<div class="role__tags">' + (r.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('')
-        + (url ? ' <a href="' + esc(url) + '" rel="noopener" style="font-family:var(--mono);font-size:.7rem">visit →</a>' : '')
+        + (url ? ' <a class="role__visit" href="' + esc(url) + '" rel="noopener noreferrer">visit →</a>' : '')
         + '</div></div></li>';
     }).join('');
 
@@ -325,7 +328,7 @@
     host.innerHTML = items.map(function (a) {
       var url = safeUrl(a.url);
       var name = url
-        ? '<a href="' + esc(url) + '" rel="noopener">' + esc(a.name) + '</a>'
+        ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + esc(a.name) + '</a>'
         : esc(a.name);
       return '<article class="art reveal" data-class="' + esc(a.class) + '">'
         + '<p class="art__meta"><span><span class="art__dot"></span> ' + esc(a.org) + '</span><span>' + esc(a.year) + '</span></p>'
@@ -383,7 +386,7 @@
          entries render as plain text with a marker. */
       var isPublic = w.visibility === 'public' && url;
       var title = isPublic
-        ? '<a href="' + esc(url) + '" rel="noopener" data-id="' + esc(w.id) + '">' + esc(w.name) + '</a>'
+        ? '<a href="' + esc(url) + '" rel="noopener noreferrer" data-id="' + esc(w.id) + '">' + esc(w.name) + '</a>'
         : esc(w.name);
       var lock = isPublic ? '' : '<span class="wb__lock" title="Private — not shared publicly">private</span>';
       return '<article class="wb reveal" data-kind="' + esc(w.kind || 'tool') + '">'
@@ -445,7 +448,7 @@
         + '<span class="press__tail">' + tail + '</span>';
       return '<li data-type="' + esc(p.type || 'article') + '">'
         + (url
-            ? '<a href="' + esc(url) + '" rel="noopener" data-id="' + esc(p.id) + '">' + inner + '</a>'
+            ? '<a href="' + esc(url) + '" rel="noopener noreferrer" data-id="' + esc(p.id) + '">' + inner + '</a>'
             : '<span class="press__row" style="display:grid;grid-template-columns:10.5rem 1fr auto;gap:1.2rem;padding:.95rem 0">' + inner + '</span>')
         + '</li>';
     }).join('');
@@ -471,7 +474,7 @@
     host.innerHTML = items.map(function (a) {
       var url = safeUrl(a.url);
       var inner = '<span class="award__year">' + esc(a.year || '') + '</span><span>' + esc(a.title) + '</span>';
-      return '<li class="reveal">' + (url ? '<a href="' + esc(url) + '" rel="noopener">' + inner + '</a>' : '<span>' + inner + '</span>') + '</li>';
+      return '<li class="reveal">' + (url ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + inner + '</a>' : '<span>' + inner + '</span>') + '</li>';
     }).join('');
   }
 
@@ -487,20 +490,20 @@
       var url = safeUrl(t.url);
       var label = esc(t.title);
       var years = t.years && t.years.length > 1 ? t.years.join(', ') : (t.year || '—');
-      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener">' + label + '</a>' : label)
+      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + label + '</a>' : label)
         + '<br><span class="meta">' + esc(t.venue || '') + '</span></span>'
         + '<span class="meta">' + esc(years) + '</span></li>';
     });
 
     plainList('teaching', DATA.teaching, function (t) {
       var url = safeUrl(t.url);
-      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener">' + esc(t.title) + '</a>' : esc(t.title)) + '</span>'
+      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + esc(t.title) + '</a>' : esc(t.title)) + '</span>'
         + '<span class="meta">' + esc(t.role) + '</span></li>';
     });
 
     plainList('writing', DATA.writing, function (w) {
       var url = safeUrl(w.url);
-      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener">' + esc(w.title) + '</a>' : esc(w.title)) + '</span>'
+      return '<li><span>' + (url ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + esc(w.title) + '</a>' : esc(w.title)) + '</span>'
         + '<span class="meta">' + esc(w.outlet) + ' ' + esc(w.year || '') + '</span></li>';
     });
 
@@ -508,8 +511,8 @@
     if (cloud) {
       cloud.innerHTML = (DATA.communities || []).map(function (c) {
         var url = safeUrl(c.url);
-        return url ? '<a href="' + esc(url) + '" rel="noopener">' + esc(c.name) + '</a>'
-                   : '<a aria-disabled="true">' + esc(c.name) + '</a>';
+        return url ? '<a href="' + esc(url) + '" rel="noopener noreferrer">' + esc(c.name) + '</a>'
+                   : '<span>' + esc(c.name) + '</span>';
       }).join('');
     }
   }
@@ -552,7 +555,7 @@
         COLLAPSED[hostId] = !COLLAPSED[hostId];
         collapse(hostId, keep, noun);
         if (COLLAPSED[hostId]) {
-          host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          host.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
         } else if (global.Culture) {
           global.Culture.feed(0.02, 'expand:' + hostId);
         }

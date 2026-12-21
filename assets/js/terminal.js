@@ -318,6 +318,7 @@
       if (closeBtn) closeBtn.addEventListener('click', api.close);
 
       document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel && !panel.hidden) { api.close(); return; }
         var t = e.target;
         var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
         if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey) {
