@@ -3,9 +3,9 @@ name: Validate
 on:
   push:
     branches: ['**']
-    paths: ['data/**', 'scripts/**', '.github/workflows/validate.yml']
+    paths: ['data/**', 'scripts/**', 'assets/css/**', 'index.html', '.github/workflows/validate.yml']
   pull_request:
-    paths: ['data/**', 'scripts/**']
+    paths: ['data/**', 'scripts/**', 'assets/css/**', 'index.html']
 
 jobs:
   data:
@@ -17,6 +17,8 @@ jobs:
           node-version: '20'
       - name: Validate data schema
         run: node scripts/validate.mjs
+      - name: Check palette contrast
+        run: node scripts/contrast.mjs
       - name: Check links (advisory)
         continue-on-error: true
         run: node scripts/check-links.mjs

@@ -70,15 +70,22 @@
           window.Petri.pause();
           motion.textContent = '▶';
           motion.setAttribute('aria-pressed', 'true');
+          motion.setAttribute('aria-label', 'Resume the culture');
           motion.title = 'Resume the culture';
         } else {
           window.Petri.resume();
           motion.textContent = '❚❚';
           motion.setAttribute('aria-pressed', 'false');
+          motion.setAttribute('aria-label', 'Pause the culture');
           motion.title = 'Pause the culture';
         }
       });
-      if (reduced) { motion.textContent = '▶'; motion.title = 'Resume the culture'; }
+      if (reduced) {
+        motion.textContent = '▶';
+        motion.setAttribute('aria-pressed', 'true');
+        motion.setAttribute('aria-label', 'Resume the culture');
+        motion.title = 'Resume the culture';
+      }
     }
   }
 

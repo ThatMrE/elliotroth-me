@@ -65,9 +65,11 @@
       moonBtn.disabled = !unlocked;
       moonBtn.classList.toggle('is-locked', !unlocked);
       moonBtn.classList.toggle('is-on', state.moon);
-      moonBtn.title = unlocked
-        ? (state.moon ? 'Back to the wet lab' : 'Moon mode')
-        : 'Locked until OD 0.60';
+      var moonLabel = unlocked
+        ? (state.moon ? 'Leave moon mode' : 'Switch to moon mode')
+        : 'Moon mode, locked until OD 0.60';
+      moonBtn.title = moonLabel;
+      moonBtn.setAttribute('aria-label', moonLabel);
     }
     var termBtn = document.getElementById('btn-term');
     if (termBtn) termBtn.classList.toggle('is-ready', state.od >= 0.15 && state.od < 0.30);
@@ -104,16 +106,12 @@
       el = document.createElement('div');
       el.id = 'culture-toast';
       el.setAttribute('role', 'status');
-      el.style.cssText = 'position:fixed;right:16px;bottom:92px;z-index:80;max-width:min(340px,calc(100vw - 32px));' +
-        'font-family:var(--mono);font-size:.72rem;line-height:1.5;padding:.6rem .8rem;border-radius:8px;' +
-        'border:1px solid var(--accent);background:color-mix(in srgb, var(--bg-2) 92%, transparent);' +
-        'color:var(--accent);backdrop-filter:blur(10px);opacity:0;transition:opacity .35s,transform .35s;transform:translateY(8px)';
       document.body.appendChild(el);
     }
     el.textContent = msg;
-    requestAnimationFrame(function () { el.style.opacity = '1'; el.style.transform = 'none'; });
+    requestAnimationFrame(function () { el.classList.add('is-in'); });
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 4200);
+    toastTimer = setTimeout(function () { el.classList.remove('is-in'); }, 4200);
   }
 
   var api = {

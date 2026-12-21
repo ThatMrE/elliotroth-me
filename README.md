@@ -15,6 +15,20 @@ search every record on the site.
 None of that hides anything. Every article, role, award and talk is readable on
 first paint, with no interaction at all.
 
+## Accessibility
+
+The palette is checked, not hoped about. `node scripts/contrast.mjs` measures
+every text and UI token in bench and moon mode and fails if normal text drops
+under 4.5:1 or a control edge drops under 3:1. Muted labels (`--ink-3`) clear
+that bar on the lightest surface, and nothing meant to be read is set below
+12px (labels sit at 13px, body at 17px).
+
+Keyboard focus is a visible accent ring. The section rail becomes a sticky
+index on small screens instead of disappearing. `prefers-reduced-motion`
+stops the simulation on a still frame, kills scroll-smoothing and hover
+travel, and reveals content immediately. `prefers-contrast: more` lifts the
+quiet end of the palette further.
+
 ## Running it
 
 No build step, no dependencies.
@@ -29,6 +43,7 @@ file directly.
 
 ```sh
 node scripts/validate.mjs      # schema gate on /data
+node scripts/contrast.mjs      # WCAG contrast of the palette
 node scripts/check-links.mjs   # walks every URL, advisory only
 ```
 
@@ -110,10 +125,14 @@ settings. It sets `publish = "."` with an empty build command, and adds:
 
 - **A content security policy.** The page has no inline `<script>` anywhere, so
   `script-src` is locked to `'self'`. `style-src` allows `'unsafe-inline'`
-  because `render.js` writes style attributes, plus `fonts.googleapis.com` for
-  the stylesheet and `fonts.gstatic.com` for the font files. `img-src` allows
-  `data:` for the inline SVG favicon. Everything else is `'self'`, with
-  `frame-ancestors 'none'`.
+  because `render.js` writes a style attribute for org marks. Fonts are
+  self-hosted (`font-display: swap`), so Google Fonts is not in the policy.
+  `frame-ancestors 'none'` matches `X-Frame-Options: DENY`.
+- **Baseline security headers.** `X-Content-Type-Options: nosniff`,
+  `Referrer-Policy: strict-origin-when-cross-origin`,
+  `Strict-Transport-Security` (one year, includeSubDomains),
+  `Cross-Origin-Opener-Policy: same-origin`, and a `Permissions-Policy` that
+  turns off the sensors and powerful APIs this page never uses.
 - **`data/*` served `must-revalidate`.** The curator rewrites the corpus; a
   passage should be visible on the next reload, not whenever a CDN expires.
 - Ten-minute caching on `assets/*`, since those filenames are not
@@ -131,6 +150,11 @@ every file untouched if you ever switch.
 One host-level caveat: `data/*.json` is fetched at runtime, so the site needs
 to be served over HTTP. Opening `index.html` straight off disk will render the
 page shell with empty sections.
+
+## License
+
+The site is [MIT](LICENSE). Space Grotesk and JetBrains Mono are bundled
+under the SIL Open Font License (`assets/fonts/OFL.txt`).
 
 ## Credits
 
