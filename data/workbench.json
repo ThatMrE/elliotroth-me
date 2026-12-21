@@ -3,7 +3,7 @@
     "id": "sol-1",
     "name": "Sol-1",
     "kind": "tool",
-    "blurb": "A sobriety and habit tracker for Android and iPhone: the day count inside a tree's growth rings, on the lock screen, as a widget or as a live wallpaper.",
+    "blurb": "A sobriety and habit tracker for Android and iPhone: the day count inside a tree's growth rings, on the lock screen, as a widget or as a live wallpaper. No account, and nothing leaves the phone.",
     "year": 2026,
     "url": "https://sol-1.netlify.app",
     "visibility": "public"
