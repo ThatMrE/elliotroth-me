@@ -33,8 +33,10 @@ founder behind Spira, the Biopunk Community, California Shine, Indie Lab RVA
 and 3cBio. He goes by `@ThatMrE`. He works on algae, synthetic biology,
 community labs, fast-aging spirits, agtech and space biology.
 
-Search for things published **since the most recent `date` in
-`data/changelog.json`**, in roughly this order of value:
+Search for things published **since `lastRun` in `data/changelog.json`**
+(the date of the last curator run), in roughly this order of value. Do not
+use the newest entry's `date`: people add entries too, and those don't mean
+anything was searched.
 
 1. **Press** — articles, podcasts, videos, interviews and profiles *about him
    or his companies*. Goes in `data/press.json`.
@@ -69,7 +71,7 @@ Search for things published **since the most recent `date` in
 
 ## What you must do every run
 
-1. Read `data/changelog.json` to find the last run date.
+1. Read `lastRun` in `data/changelog.json`: that is the last run date.
 2. Search and verify, as above.
 3. Add new records with a stable kebab-case `id` that does not already exist.
    Mark genuinely new press items `"new": true`, and clear `"new"` from any
