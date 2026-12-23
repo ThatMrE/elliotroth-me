@@ -1,5 +1,27 @@
 [
   {
+    "id": "haus",
+    "org": "Haus",
+    "role": "General Partner",
+    "start": "2026-06",
+    "end": null,
+    "current": true,
+    "kind": "venture",
+    "tagline": "A fund backing sci-fi biotech projects, run alongside the Biopunk Accelerator Program.",
+    "highlights": [
+      "Runs the Haus Fund, investing in sci-fi biotech projects at the earliest stage",
+      "Operates alongside the Biopunk Accelerator Program and its residency"
+    ],
+    "url": null,
+    "tags": [
+      "fund",
+      "accelerator",
+      "biotech"
+    ],
+    "impact": 60,
+    "impactNote": "a fund for sci-fi biotech built on the Biopunk Community's labs, residency and grants; young, so scored on what is in place rather than on outcomes"
+  },
+  {
     "id": "biopunk-community",
     "org": "Biopunk Community",
     "role": "Founder + General Partner",
@@ -9,7 +31,7 @@
     "kind": "venture",
     "tagline": "Enabling access to scientific tools of discovery for economic opportunity.",
     "highlights": [
-      "Creating the Haus Fund, a $20m fund to invest in scifi biotech projects",
+      "Creating the Haus Fund to invest in scifi biotech projects",
       "Started the Biopunk House, a quarterly accelerator program/residency with 20 participants",
       "Launched Primordia Grants, awarded $13,200 to 7 projects around the world",
       "Built a network of 20+ laboratories across the world encompassing 5,000+ practitioners",
