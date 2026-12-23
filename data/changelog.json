@@ -5,6 +5,12 @@
     {
       "date": "2026-12-23",
       "agent": "session",
+      "summary": "Renamed the Biopunk Accelerator Program to the Haus Accelerator Program in the bio and in the Haus role.",
+      "added": []
+    },
+    {
+      "date": "2026-12-23",
+      "agent": "session",
       "summary": "Added a chronology under impact: 56 dated events from 2007 to December 2026, each with the page it was read from. Also added the five eras the background is staged in. Roles were not duplicated into it.",
       "added": [
         "timeline:gfp-at-14",
