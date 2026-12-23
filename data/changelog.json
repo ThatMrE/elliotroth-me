@@ -5,6 +5,25 @@
     {
       "date": "2026-12-23",
       "agent": "session",
+      "summary": "Added the twelve projects that had been held back for a decision, each read from its live page. Internal work stays out.",
+      "added": [
+        "workbench:seastar-m2",
+        "workbench:ouroboros",
+        "workbench:primary",
+        "workbench:fathomm",
+        "workbench:temple-lab",
+        "workbench:the-endlings",
+        "workbench:bootstrapping-biotech",
+        "workbench:cellhaus",
+        "workbench:testhaus-london",
+        "workbench:biorefinery-no-1",
+        "workbench:brainhaus",
+        "workbench:half-bad"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "agent": "session",
       "summary": "Added 40 public projects from the Netlify account to in vitro: tools, maps and studies, sites and toys, each read from its live page. Gave Primordia Grants its link. Internal, password-protected, noindex and private-repo sites were left out.",
       "added": [
         "workbench:free-radicals",

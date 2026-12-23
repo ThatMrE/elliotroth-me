@@ -457,5 +457,113 @@
     "year": 2026,
     "url": "https://wetware-arcana.netlify.app",
     "visibility": "public"
+  },
+  {
+    "id": "seastar-m2",
+    "name": "SEA*STAR M2",
+    "kind": "research",
+    "blurb": "Five days living in an undersea habitat in Key Largo in March 2027, as part of an analog astronaut mission: biology lab work on the seafloor, with every dataset released openly.",
+    "year": 2026,
+    "url": "https://seastar-m2.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "ouroboros",
+    "name": "Ouroboros",
+    "kind": "research",
+    "blurb": "A pre-registered, single-subject self-experiment in continuous monitoring and on-body dosing of two peptides, with the methods, data and code published openly.",
+    "year": 2026,
+    "url": "https://ouroboros-dose.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "primary",
+    "name": "Primary",
+    "kind": "site",
+    "blurb": "CRISPR-engineered spirulina that makes heat-stable natural pigments for food and cosmetics.",
+    "year": 2026,
+    "url": "https://primary-algae-site.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "fathomm",
+    "name": "FATHOMM",
+    "kind": "site",
+    "blurb": "Luxury 24-hour medical voyages from San Francisco into international waters, for gene and peptide therapies. The site takes a waitlist.",
+    "year": 2026,
+    "url": "https://fathomm.org",
+    "visibility": "public"
+  },
+  {
+    "id": "temple-lab",
+    "name": "Temple Lab",
+    "kind": "site",
+    "blurb": "An analytical chemistry lab and a religious community on one bench: certified analyses for businesses and researchers, anonymous testing for individuals.",
+    "year": 2026,
+    "url": "https://templelab.org",
+    "visibility": "public"
+  },
+  {
+    "id": "the-endlings",
+    "name": "The Endlings: Aphrodite Awakes",
+    "kind": "site",
+    "blurb": "Book one of a science fiction series. On Venus the cities float, the doors breathe, and seeing the wrong thing gets you thrown over the side.",
+    "year": 2026,
+    "url": "https://the-endlings.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "bootstrapping-biotech",
+    "name": "Bootstrapping Biotech",
+    "kind": "site",
+    "blurb": "A book in progress: the 90-day biotech accelerator in paper form, a week-by-week companion for scientists who want to build a company without waiting for permission.",
+    "year": 2026,
+    "url": "https://bootstrapping-biotech.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "cellhaus",
+    "name": "CellHaus",
+    "kind": "site",
+    "blurb": "A live-in residency for cell, gene and longevity therapy founders, inside the Kobe Biomedical Innovation Cluster in Japan.",
+    "year": 2026,
+    "url": "https://haus.fund/cellhaus",
+    "visibility": "public"
+  },
+  {
+    "id": "testhaus-london",
+    "name": "Testhaus London",
+    "kind": "site",
+    "blurb": "A 90-day live-work house in London for scientists building AI-driven diagnostics, planned for summer 2027.",
+    "year": 2026,
+    "url": "https://testhaus-london.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "biorefinery-no-1",
+    "name": "Biorefinery No. 1",
+    "kind": "site",
+    "blurb": "A proposed Haus residency in Cleveland, Ohio, for founders working on bioremediation.",
+    "year": 2026,
+    "url": "https://biorefinery-no-1.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "brainhaus",
+    "name": "Brainhaus",
+    "kind": "site",
+    "blurb": "A live-work residency in Baltimore for people building neural devices, brain-organoid systems and neuro-software.",
+    "year": 2026,
+    "url": "https://brainhaus-baltimore.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "half-bad",
+    "name": "Half Bad",
+    "kind": "site",
+    "blurb": "The site of Half Bad, an eight-piece two-tone ska band from Coventry: tour dates, merch and the record.",
+    "year": 2026,
+    "url": "https://half-bad.netlify.app",
+    "visibility": "public"
   }
 ]
