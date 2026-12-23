@@ -133,7 +133,8 @@ preview automatically.
 settings. It sets `publish = "."` with an empty build command, and adds:
 
 - **A content security policy.** The page has no inline `<script>` anywhere, so
-  `script-src` is locked to `'self'`. `style-src` allows `'unsafe-inline'`
+  `script-src` is locked to `'self'` plus Cloudflare's Web Analytics beacon,
+  which Cloudflare injects at the edge. `style-src` allows `'unsafe-inline'`
   because `render.js` writes a style attribute for org marks. Fonts are
   self-hosted (`font-display: swap`), so Google Fonts is not in the policy.
   `frame-ancestors 'none'` matches `X-Frame-Options: DENY`.
