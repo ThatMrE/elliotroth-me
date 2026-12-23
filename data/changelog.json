@@ -5,6 +5,12 @@
     {
       "date": "2026-12-23",
       "agent": "session",
+      "summary": "Moved the Haus Fund highlight from the Biopunk Community to Haus, folded into the line already there so it is not said twice.",
+      "added": []
+    },
+    {
+      "date": "2026-12-23",
+      "agent": "session",
       "summary": "Added the twelve projects that had been held back for a decision, each read from its live page. Internal work stays out.",
       "added": [
         "workbench:seastar-m2",
