@@ -21,7 +21,7 @@
   ];
 
   var UNLOCKS = [
-    { at: 0.15, id: 'terminal',  note: 'bench terminal online — press / to open it' },
+    { at: 0.15, id: 'terminal',  note: 'bench terminal online — press / or tap >_ to open it' },
     { at: 0.60, id: 'moon',      note: 'moon mode available — lunar regolith palette' },
     { at: 1.20, id: 'contam',    note: 'stationary phase. the terminal will now accept `contaminate`, if you are curious' }
   ];

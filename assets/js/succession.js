@@ -52,6 +52,11 @@
   var lastStage = null, lastTick = '';
   var clock = 0, lastT = 0;
   var pal = {};
+  /* How much the device can take. Starts at full and only ever steps down:
+     1 halves the pixels in both canvases, 2 also draws every other frame.
+     A phone that keeps up never notices; one that cannot gets a lighter
+     world instead of a stuttering one. */
+  var quality = 0, slow = 0, frames = 0, odd = false;
 
   /* ---------- small maths ---------- */
 
@@ -1125,7 +1130,7 @@
     if (stage !== lastStage) {
       lastStage = stage;
       document.documentElement.dataset.stage = stage;
-      if (global.Petri && global.Petri.setSteps) global.Petri.setSteps(down ? 6 : 2);
+      if (global.Petri && global.Petri.setSteps) global.Petri.setSteps(down ? (quality > 1 ? 3 : 6) : 2);
     }
     if (global.Petri && global.Petri.setStage) global.Petri.setStage(clamp(complexity(year) / 4, 0, 1) * shown.tilt);
   }
@@ -1141,10 +1146,24 @@
 
   function frame(t) {
     if (!running) return;
-    var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016);
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0.016), raw = t - lastT;
     lastT = t; clock += dt;
-    read(); settle(dt); tell(); draw();
     raf = requestAnimationFrame(frame);
+
+    /* Watch the frame time and step down if the device is not keeping up.
+       Gaps over a quarter-second are a tab switch, not a slow frame. */
+    if (raw > 0 && raw < 250) {
+      frames++;
+      if (raw > 24) slow++;
+      if (frames >= 90) {
+        if (slow > 40 && quality < 2) { quality++; sizeCanvases(); if (global.Petri && global.Petri.setSteps) global.Petri.setSteps(shown.tilt < 0.25 ? (quality > 1 ? 3 : 6) : 2); }
+        frames = 0; slow = 0;
+      }
+    }
+    read(); settle(dt); tell();
+    odd = !odd;
+    if (quality > 1 && odd) return;         /* half rate: time still advances, the picture waits a frame */
+    draw();
   }
 
   /* One frame, no easing. With `cuts` (reduced motion) the world does not
@@ -1166,19 +1185,30 @@
   }
   function quiet() { if (reduced) still(true); else if (calm && !running) still(false); }
 
+  /* Canvas sizes for the current quality. The ground is a soft texture, so
+     it is given a pixel budget rather than the screen's resolution — on a
+     phone the plane is taller than it is wide and would otherwise cost more
+     than it does on a desktop. */
+  function sizeCanvases() {
+    var cap = quality > 0 ? 1 : (W < 700 ? 1.5 : 2);
+    DPR = Math.min(window.devicePixelRatio || 1, cap);
+    els.garden.width = Math.round(W * DPR); els.garden.height = Math.round(H * DPR);
+    var wl = W * PLANE_W, hl = H * PLANE_H;
+    var budget = (W < 700 ? 600000 : 1300000) * (quality > 0 ? 0.5 : 1);
+    var q = Math.min(1, Math.sqrt(budget / (wl * hl)));
+    PW = Math.max(64, Math.round(wl * q)); PH = Math.max(64, Math.round(hl * q));
+    els.ground.width = PW; els.ground.height = PH;
+    els.ground.style.width = wl + 'px'; els.ground.style.height = hl + 'px';
+    els.ground.style.left = ((W - wl) / 2) + 'px'; els.ground.style.top = (H - hl) + 'px';
+  }
+
   function resize() {
     /* The world is sized in lvh, so the phone's URL bar sliding away does
        not resize it mid-scroll and make the clock jump. */
     var w = window.innerWidth, h = els.world.clientHeight || window.innerHeight;
     if (w === W && Math.abs(h - H) < 2) { measure(); quiet(); return; }
     W = w; H = h;
-    DPR = Math.min(window.devicePixelRatio || 1, W < 700 ? 1.5 : 2);
-    els.garden.width = Math.round(W * DPR); els.garden.height = Math.round(H * DPR);
-    var wl = W * PLANE_W, hl = H * PLANE_H, q = Math.min(1, 1500 / wl);
-    PW = Math.round(wl * q); PH = Math.round(hl * q);
-    els.ground.width = PW; els.ground.height = PH;
-    els.ground.style.width = wl + 'px'; els.ground.style.height = hl + 'px';
-    els.ground.style.left = ((W - wl) / 2) + 'px'; els.ground.style.top = (H - hl) + 'px';
+    sizeCanvases();
     measure();
     quiet();
   }
@@ -1242,6 +1272,7 @@
       var p = LEAD + (1 - LEAD) * (complexity(y) - base) / Math.max(0.01, complexity(NOW) - base);
       return runFrom + p * (runTo - runFrom) - (window.innerHeight || H) * 0.5;
     },
+    quality: function () { return quality; },
     census: function () {
       var year = shown.year, out = { plants: 0, dormant: 0, blooms: 0, spores: 0, wild: 0 };
       orgs.forEach(function (o) {

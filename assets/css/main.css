@@ -978,3 +978,37 @@ html[data-contaminated="true"] .hero__name { animation: jitter 6s steps(2) infin
   color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .foot { background: var(--plate); }
+
+/* ---------- TOUCH + SMALL SCREENS ----------------------------------- */
+
+/* A vertical swipe on the hero scrolls the page; a sideways one, or a tap,
+   reaches the dish. */
+.hero { touch-action: pan-y; }
+
+/* Say what the hand can actually do. There is no "/" key on a phone, and a
+   drag there is a scroll. */
+.hint--coarse { display: none; }
+@media (pointer: coarse) {
+  .hint--fine, .hint--keys { display: none; }
+  .hint--coarse { display: inline; }
+}
+
+/* The meter gained a line. On the narrowest phones keep it and its buttons
+   on screen rather than letting them run off the edge. */
+.hud { max-width: calc(100vw - 16px); }
+.hud__meter { min-width: 0; }
+.hud__epoch { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 400px) {
+  .hud { right: 8px; bottom: 8px; gap: 5px; }
+  .hud__epoch { letter-spacing: 0; }
+}
+
+.chron__src { display: inline-flex; align-items: center; }
+
+/* On a phone the hero is taller than the screen and the meter sits over its
+   last lines. Start the type a little higher so the hint clears it. */
+@media (max-width: 620px) {
+  .hero { padding-top: 9vh; }
+  .hero__eyebrow { margin-bottom: 1.1rem; }
+  .hero__links { margin-bottom: 1.6rem; }
+}
