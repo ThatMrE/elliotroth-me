@@ -394,7 +394,7 @@
   }
 
 
-  /* ---------- in vitro (built with Claude) ---------- */
+  /* ---------- in vitro ---------- */
 
   var wbFilter = 'all';
 
