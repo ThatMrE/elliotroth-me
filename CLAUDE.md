@@ -60,7 +60,8 @@ you change the validator in the same commit.
 - Respect `prefers-reduced-motion`: the simulation renders a static frame and
   stops, and reveal animations are disabled.
 - `netlify.toml` ships a CSP with `script-src 'self'` and no `'unsafe-inline'`
-for scripts. `style-src` allows `'unsafe-inline'` because org marks set a CSS
+for scripts. The one outside host it names is Cloudflare's Web Analytics
+beacon, which Cloudflare injects at the edge (it is not in this repo). `style-src` allows `'unsafe-inline'` because org marks set a CSS
 variable through a style attribute. Fonts are self-hosted. Adding an inline
 `<script>`, a CDN dependency or an external beacon means updating that policy
 in the same commit, or the browser will refuse the resource in production
