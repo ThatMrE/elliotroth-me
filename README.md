@@ -12,6 +12,13 @@ something magenta gets loose in the dish.
 Press <kbd>/</kbd> anywhere for the bench terminal. `grep algae` really does
 search every record on the site.
 
+Scroll, and the dish becomes ground. The camera tips over from the microscope
+view, and behind the page the culture goes through succession: single cells,
+then mycelium, then seeds, plants, a forest by the footer. What grows is the
+data — every plant is a role, planted the month it started and as tall as its
+impact score; anything amber is an award; each drifting spore is a press item;
+the tree line is the list of communities. Scroll back up and it un-grows.
+
 None of that hides anything. Every article, role, award and talk is readable on
 first paint, with no interaction at all.
 
@@ -26,7 +33,8 @@ that bar on the lightest surface, and nothing meant to be read is set below
 Keyboard focus is a visible accent ring. The section rail becomes a sticky
 index on small screens instead of disappearing. `prefers-reduced-motion`
 stops the simulation on a still frame, kills scroll-smoothing and hover
-travel, and reveals content immediately. `prefers-contrast: more` lifts the
+travel, reveals content immediately, and swaps the scroll-driven backdrop for
+one still per stage. `prefers-contrast: more` lifts the
 quiet end of the palette further.
 
 ## Running it
@@ -62,6 +70,7 @@ Everything on the page comes from `data/`:
 | `teaching.json` | courses, workshops, mentorship |
 | `writing.json` | pieces he wrote |
 | `communities.json` | fellowships, co-ops, community labs |
+| `timeline.json` | dated events for the chronology, and the eras the backdrop is staged in |
 | `changelog.json` | what the curator agent has done, and when |
 
 Adding something means editing JSON. Nothing is hardcoded into the page.

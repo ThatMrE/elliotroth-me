@@ -68,12 +68,14 @@
         if (!window.Petri) return;
         if (window.Petri.isRunning()) {
           window.Petri.pause();
+          if (window.Succession) window.Succession.pause();
           motion.textContent = '▶';
           motion.setAttribute('aria-pressed', 'true');
           motion.setAttribute('aria-label', 'Resume the culture');
           motion.title = 'Resume the culture';
         } else {
           window.Petri.resume();
+          if (window.Succession) window.Succession.resume();
           motion.textContent = '❚❚';
           motion.setAttribute('aria-pressed', 'false');
           motion.setAttribute('aria-label', 'Pause the culture');
@@ -109,31 +111,26 @@
     });
   }
 
+  /* The culture is the ground for the whole page now, so it runs wherever
+     you are on it — and stops with the tab. */
   function pauseWhenHidden() {
     document.addEventListener('visibilitychange', function () {
-      if (!window.Petri) return;
-      if (document.hidden) window.Petri.pause();
-      else {
-        var motion = document.getElementById('btn-motion');
-        if (motion && motion.getAttribute('aria-pressed') !== 'true') window.Petri.resume();
-      }
-    });
-    var hero = document.querySelector('.hero');
-    if (!hero || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function (entries) {
-      if (!window.Petri) return;
       var motion = document.getElementById('btn-motion');
       var manuallyPaused = motion && motion.getAttribute('aria-pressed') === 'true';
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { if (!manuallyPaused) window.Petri.resume(); }
-        else window.Petri.pause();
-      });
-    }, { threshold: 0.02 }).observe(hero);
+      if (document.hidden) {
+        if (window.Petri) window.Petri.pause();
+        if (window.Succession) window.Succession.pause(true);
+      } else if (!manuallyPaused) {
+        if (window.Petri) window.Petri.resume();
+        if (window.Succession) window.Succession.resume();
+      }
+    });
   }
 
   function start() {
     if (window.Culture) window.Culture.init();
-    if (window.Petri) window.Petri.init(document.getElementById('dish'));
+    if (window.Petri) window.Petri.init(document.getElementById('dish'), { host: document.querySelector('.hero'), fullscreen: true });
+    if (window.Succession) window.Succession.init();
     if (window.Culture) {
       window.Culture.setMoon(window.Culture.get().moon);
       if (window.Petri) {
@@ -153,6 +150,7 @@
     boot.then(function () {
       observeSections();
       observeReveals();
+      if (window.Succession) window.Succession.measure();
       if (location.hash && location.hash.length > 1) {
         var t = document.querySelector(location.hash);
         if (t) t.scrollIntoView();

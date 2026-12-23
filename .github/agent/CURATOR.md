@@ -46,6 +46,11 @@ anything was searched.
 4. **Writing** — pieces he authored. `data/writing.json`.
 5. **Roles** — a new company, fund or appointment. `data/work.json`.
 6. **Artifacts** — a specific thing he built and shipped. `data/artifacts.json`.
+7. **Chronology** — a dated thing that happened and is not itself a role, a
+   press item or an award: a move, a launch, a lab opening, a first. Goes in
+   the `events` array of `data/timeline.json`, with the month it happened and
+   the page that says so. Do not touch the `eras` array in that file: it
+   stages the background animation and is not content.
 
 ## Rules you do not break
 

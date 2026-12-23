@@ -16,8 +16,9 @@ node scripts/check-links.mjs    # networked, advisory, never fails a build
 ```
 index.html              semantic shell; every list is empty until JS fills it
 assets/css/main.css     all styling; design tokens live on :root
-assets/js/petri.js      Gray-Scott reaction-diffusion running the hero canvas
+assets/js/petri.js      Gray-Scott reaction-diffusion: the culture, and the ground
 assets/js/culture.js    the OD600 state machine + localStorage persistence
+assets/js/succession.js the world behind the page: scroll is time, dish to forest
 assets/js/render.js     fetches data/*.json and builds every section
 assets/js/terminal.js   the bench terminal (grep really does search the data)
 assets/js/main.js       wiring: rail nav, reveals, HUD, konami, visibility
@@ -64,6 +65,41 @@ variable through a style attribute. Fonts are self-hosted. Adding an inline
 `<script>`, a CDN dependency or an external beacon means updating that policy
 in the same commit, or the browser will refuse the resource in production
 while everything still works locally.
+
+## The world behind the page
+
+`succession.js` draws a fixed backdrop that scrolling moves through time. The
+camera starts top-down over the dish, tilts until the agar is ground, and by
+the foot of the page five stages have played out on it: microbe, mycelium,
+seed, plant, forest. It is a backdrop and only a backdrop — **the page's
+headings do not name the stages**, and no section exists to explain them. The
+only places the metaphor is put into words are the meter (`Mar 2016 · Seeds`),
+the terminal's `succession` command and four lines of key in the footer.
+
+What it draws is the corpus, so adding data changes the picture:
+
+- a plant is a role in `work.json` — planted at `start`, height from `impact`,
+  dormant after `end`
+- anything amber is an award in `awards.json`
+- a drifting spore is a press item in `press.json`
+- the tree line is `communities.json`
+
+`data/timeline.json` has two arrays. `events` is content: the dated chronology
+rendered under "impact". `eras` is staging: the year each stage begins. Change
+an era's `from` and the forest arrives earlier or later; nothing on the page
+reads differently.
+
+Three rules when touching it:
+
+- Everything is generated once from a PRNG seeded by record id, then *revealed*
+  by the clock. Never call `Math.random()` at draw time and never simulate
+  forward, or scrolling back up will not un-grow it.
+- Scroll is read once per frame inside the animation loop, not in a scroll
+  handler. Under `prefers-reduced-motion` there is no loop: the world holds one
+  still per stage and swaps between them.
+- Sections are read through plates over the canvas. `--plate-alpha` is the
+  number that keeps muted text at 4.5:1 with the brightest thing the garden
+  draws behind it; `scripts/contrast.mjs` fails if it drops too far.
 
 ## The link preview
 

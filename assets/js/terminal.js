@@ -5,13 +5,20 @@
 
   var out, input, form, panel, btn, closeBtn;
   var history = [], hIdx = -1;
-  var COLLECTIONS = ['work', 'press', 'awards', 'talks', 'teaching', 'writing', 'artifacts', 'workbench', 'communities'];
+  var COLLECTIONS = ['work', 'press', 'awards', 'talks', 'teaching', 'writing', 'artifacts', 'workbench', 'communities', 'timeline'];
 
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function D() { return (global.Render && global.Render.data()) || {}; }
+  /* Every collection is a flat array except the timeline, whose records are
+     the dated events inside it. */
+  function rows(c) {
+    var d = D();
+    if (c === 'timeline') return (d.timeline && d.timeline.events) || [];
+    return Array.isArray(d[c]) ? d[c] : [];
+  }
 
   function print(text, cls) {
     if (!out) return;
@@ -34,7 +41,7 @@
   function allRecords() {
     var list = [];
     COLLECTIONS.forEach(function (c) {
-      (D()[c] || []).forEach(function (rec, i) {
+      rows(c).forEach(function (rec, i) {
         list.push({ coll: c, id: idOf(rec, i, c), rec: rec });
       });
     });
@@ -59,6 +66,8 @@
     'contact               how to reach him',
     'cv                    condensed CV dump',
     '',
+    'succession            where the scroll has put the clock, and what has grown',
+    'year <yyyy>           jump the page to that year',
     'od                    culture density + growth phase',
     'feed                  feed the culture',
     'passage               dilute into fresh medium, keep the count',
@@ -73,16 +82,16 @@
   function cmdLs(arg) {
     if (!arg) {
       printRaw(COLLECTIONS.map(function (c) {
-        return c.padEnd(14) + String((D()[c] || []).length).padStart(3) + ' records';
+        return c.padEnd(14) + String(rows(c).length).padStart(3) + ' records';
       }).join('\n'));
       return;
     }
-    var coll = D()[arg];
+    var coll = COLLECTIONS.indexOf(arg) > -1 ? rows(arg) : null;
     if (!coll) { printRaw('ls: no such collection: ' + arg + '. try: ' + COLLECTIONS.join(', '), 't-err'); return; }
     printRaw(coll.length + ' records in ' + arg, 't-dim');
     coll.forEach(function (rec, i) {
       var id = idOf(rec, i, arg);
-      var meta = rec.year || rec.outlet || rec.role || rec.start || '';
+      var meta = rec.year || rec.outlet || rec.date || rec.role || rec.start || '';
       print('<span class="t-dim">' + esc(String(id).padEnd(28)) + '</span>'
         + esc(titleOf(rec)) + (meta ? ' <span class="t-dim">· ' + esc(meta) + '</span>' : ''));
     });
@@ -153,7 +162,7 @@
     printRaw('');
     printRaw(p.objective || '');
     printRaw('');
-    var counts = COLLECTIONS.map(function (c) { return (D()[c] || []).length + ' ' + c; }).join(' · ');
+    var counts = COLLECTIONS.map(function (c) { return rows(c).length + ' ' + c; }).join(' · ');
     printRaw(counts, 't-dim');
   }
 
@@ -180,6 +189,36 @@
     printRaw('passage      ' + s.passage);
     printRaw('palette      ' + (s.moon ? 'lunar regolith' : 'wet bench'));
     printRaw('contaminated ' + (s.contaminated ? 'yes — and honestly it looks better' : 'no'));
+  }
+
+  /* The five stages, the one you are in, and a count of what stands. */
+  function cmdSuccession() {
+    var S = global.Succession, C = global.Culture;
+    if (!S) { printRaw('no world loaded.', 't-dim'); return; }
+    var eras = S.eras(), year = S.year(), ep = C && C.epoch ? C.epoch() : {};
+    eras.forEach(function (e, i) {
+      var next = eras[i + 1], here = year >= e.from && (!next || year < next.from);
+      var span = Math.floor(e.from) + '–' + (next ? Math.ceil(next.from) - 1 : 'now');
+      printRaw((here ? '▸ ' : '  ') + String(i + 1) + '  ' + String(e.name).padEnd(10) + ' ' + span, here ? 't-ok' : 't-dim');
+    });
+    printRaw('');
+    printRaw('clock        ' + (ep.stage === 'top-down' ? 'not started — you are still looking down the microscope' : (ep.text === 'before' ? 'before anything landed' : ep.text)));
+    var c = S.census();
+    printRaw('standing     ' + c.plants + ' planted (' + c.dormant + ' dormant) · ' + c.wild + ' in the tree line');
+    printRaw('amber        ' + c.blooms + ' awards');
+    printRaw('adrift       ' + c.spores + ' press items released so far');
+    printRaw('');
+    printRaw('a plant is a role. amber is an award. a spore is press. the tree line is co-culture.', 't-dim');
+    printRaw('`year 2016` scrolls to where it is 2016.', 't-dim');
+  }
+
+  function cmdYear(arg) {
+    var y = parseFloat(arg), S = global.Succession;
+    if (!isFinite(y) || !S) { printRaw('usage: year <yyyy>   e.g. year 2016', 't-warn'); return; }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, S.whereIs(y)), behavior: reduce ? 'auto' : 'smooth' });
+    printRaw('scrolling to where it is ' + Math.round(Math.min(Math.max(y, S.eras()[0] ? S.eras()[0].from : y), S.now())) + '.', 't-ok');
+    if (global.Culture) global.Culture.feed(0.02, 'year:' + Math.floor(y));
   }
 
   function cmdChangelog() {
@@ -224,6 +263,8 @@
       case 'contact': case 'email': cmdContact(); break;
       case 'changelog': case 'log': cmdChangelog(); break;
       case 'od': case 'status': cmdOd(); break;
+      case 'succession': case 'stage': case 'garden': case 'forest': cmdSuccession(); break;
+      case 'year': case 'goto': cmdYear(rest); break;
       case 'feed':
         if (global.Culture) {
           global.Culture.feed(0.05, 'feed');

@@ -1,0 +1,460 @@
+{
+  "eras": [
+    {
+      "id": "microbe",
+      "stage": "microbe",
+      "name": "Microbe",
+      "from": "2012"
+    },
+    {
+      "id": "mycelium",
+      "stage": "mycelium",
+      "name": "Mycelium",
+      "from": "2014"
+    },
+    {
+      "id": "seed",
+      "stage": "seed",
+      "name": "Seeds",
+      "from": "2016"
+    },
+    {
+      "id": "plant",
+      "stage": "plant",
+      "name": "Plants",
+      "from": "2020"
+    },
+    {
+      "id": "forest",
+      "stage": "forest",
+      "name": "Forest",
+      "from": "2024"
+    }
+  ],
+  "events": [
+    {
+      "id": "gfp-at-14",
+      "date": "2007",
+      "title": "Reads about green fluorescent protein at 14",
+      "detail": "Wrote out a full procedure for growing glowing tadpoles and emailed nearly 100 professors asking for lab space. Nobody replied.",
+      "url": "https://thatmre.medium.com/10-years-to-igem-abb205afbb2a"
+    },
+    {
+      "id": "pumpkin-disposal",
+      "date": "2008-11",
+      "label": "Fall 2008",
+      "title": "Starts a pumpkin disposal business",
+      "detail": "The week after Halloween he charged neighbours a couple of dollars to take their old pumpkins away, then packed them with fireworks. His parents shut it down. A pumpkin patch grew on the scorch marks the next year.",
+      "url": "https://epicenter.stanford.edu/story/elliot-roth-virginia-commonwealth-university.html"
+    },
+    {
+      "id": "stuart-high-school",
+      "date": "2011",
+      "title": "Graduates from Stuart High School in Annandale, Virginia",
+      "url": "https://annandaletoday.com/local-entrepreneur-finds-success-with/"
+    },
+    {
+      "id": "venture-creation-cush",
+      "date": "2014-04",
+      "title": "Wins VCU’s Venture Creation Competition with a wheelchair cushion",
+      "detail": "His four-person team took first place in the undergraduate division for Cush, a cushion designed to help prevent pressure ulcers.",
+      "url": "https://news.vcu.edu/article/venture_creation_competition_finding_the_next_big_business_idea"
+    },
+    {
+      "id": "indie-lab-hackrva",
+      "date": "2014-09",
+      "title": "Indie Lab RVA works out of the HackRVA makerspace",
+      "detail": "With no space of its own, the lab ran cleanups and fundraisers there and signed up to extract strawberry DNA at MakerFest.",
+      "url": "https://commonwealthtimes.org/2014/09/14/vcu-students-propose-independent-science-lab/",
+      "role": "indie-lab-rva"
+    },
+    {
+      "id": "tedxvcu-altria",
+      "date": "2014-11",
+      "title": "TEDxVCU takes place at the Altria Theater",
+      "detail": "Six hours, thirteen talks.",
+      "url": "https://commonwealthtimes.org/2014/11/18/researchers-and-students-share-ideas-at-tedxvcu/",
+      "role": "tedxvcu"
+    },
+    {
+      "id": "diybio-list",
+      "date": "2014-12",
+      "title": "Asks the DIYbio mailing list how to start a lab",
+      "detail": "Still an undergraduate, he asked what materials, certifications and insurance a community biotech space needs.",
+      "url": "https://groups.google.com/g/diybio/c/OXUPosYmRJw",
+      "role": "indie-lab-rva"
+    },
+    {
+      "id": "vcu-graduation",
+      "date": "2015",
+      "title": "Graduates from VCU in biomedical engineering",
+      "url": "https://richmond.com/business/richmond-startup-hopes-spirulina-algae-is-key-to-success-of-its-new-drink/article_a27703c0-5b0f-5424-8266-991822bd08ce.html"
+    },
+    {
+      "id": "gym-for-science",
+      "date": "2015-03",
+      "title": "Pitches Indie Lab as “a gym for science”",
+      "detail": "The lab was renting a corner of a makerspace for its donated equipment and holding science mixers to raise money for a real one.",
+      "url": "https://commonwealthtimes.org/2015/03/23/indie-lab-rva-experimental-space/",
+      "role": "indie-lab-rva"
+    },
+    {
+      "id": "viv-oven",
+      "date": "2015-04",
+      "title": "Bakes mushroom roofing tiles in a home oven",
+      "detail": "As a senior he pitched mycelium as a replacement for asphalt shingles at the Venture Creation Competition, growing the test batches in a basement.",
+      "url": "https://news.vcu.edu/article/Research_Weeks_2015",
+      "role": "viv-design"
+    },
+    {
+      "id": "aileron-games",
+      "date": "2016",
+      "title": "Makes board games that never launch",
+      "detail": "Several games came out of 2016, DNA chess among them. None made it past testing.",
+      "url": "https://thatmre.medium.com/founders-as-game-designers-620f5ef0979e"
+    },
+    {
+      "id": "spirulina-starter-kit",
+      "date": "2016-01",
+      "title": "Orders a spirulina starter kit and grows it in a fish tank",
+      "detail": "After reading a 1988 NASA study on spirulina as astronaut food, he grew a starter culture in a 20-litre fish tank, then a 40-litre one.",
+      "url": "https://richmond.com/business/richmond-startup-hopes-spirulina-algae-is-key-to-success-of-its-new-drink/article_a27703c0-5b0f-5424-8266-991822bd08ce.html",
+      "role": "spira"
+    },
+    {
+      "id": "indie-lab-plan",
+      "date": "2016-02",
+      "title": "Publishes Indie Lab’s plan",
+      "detail": "A nonprofit membership lab with a pilot site in Richmond that takes no intellectual property from its members.",
+      "url": "https://thatmre.medium.com/indie-lab-in-a-nutshell-30ef626f060a",
+      "role": "indie-lab-rva"
+    },
+    {
+      "id": "spira-cork",
+      "date": "2016-05",
+      "title": "Spira moves to Cork, Ireland for IndieBio EU",
+      "detail": "One of 13 companies in the 2016 cohort, later called RebelBio, working on a high-protein spirulina shake.",
+      "url": "https://www.siliconrepublic.com/start-ups/indiebio-eu-2016-biotech-research-start-ups",
+      "role": "spira"
+    },
+    {
+      "id": "lighthouse-labs",
+      "date": "2016-08",
+      "title": "Back in Richmond, in the Lighthouse Labs accelerator",
+      "detail": "Spira returned from Ireland for the fall programme, which began on August 15.",
+      "url": "https://richmond.com/business/richmond-startup-hopes-spirulina-algae-is-key-to-success-of-its-new-drink/article_a27703c0-5b0f-5424-8266-991822bd08ce.html",
+      "role": "spira"
+    },
+    {
+      "id": "drink-for-the-governor",
+      "date": "2016-08",
+      "title": "Shows Spira’s spirulina drink to Governor McAuliffe",
+      "detail": "At a life-sciences event in Richmond he said he planned to sell bottles at local farmers markets.",
+      "url": "https://news.vcu.edu/article/gov_mcauliffe_speaks_in_support_of_life_sciences_and_meets_with",
+      "role": "spira"
+    },
+    {
+      "id": "wfp-finalist",
+      "date": "2017-04",
+      "title": "Finalist in the World Food Programme’s Global Impact Challenge",
+      "detail": "Spira was one of eleven start-ups, chosen from more than 130, invited to a boot camp at the WFP Innovation Accelerator in Munich.",
+      "url": "https://innovation.wfp.org/news/GIC-finalists",
+      "role": "spira"
+    },
+    {
+      "id": "failfest",
+      "date": "2017-05",
+      "title": "Speaks at FailFest at the Thought For Food Summit in Amsterdam",
+      "detail": "He wrote afterwards that six failed startups before Spira made him a natural choice for the session.",
+      "url": "https://thatmre.medium.com/thought-for-food-summit-2017-f772112745a3"
+    },
+    {
+      "id": "halcyon-cohort-7",
+      "date": "2017-07",
+      "title": "Halcyon Incubator accepts Spira into its seventh cohort",
+      "detail": "One of nine ventures starting at Halcyon House in Washington, D.C. that August.",
+      "url": "https://www.prnewswire.com/news-releases/halcyon-announces-first-ever-halcyon-arts-lab-cohort-of-fellows-halcyon-incubators-seventh-cohort-of-fellows-300483750.html",
+      "role": "spira"
+    },
+    {
+      "id": "mit-solve-finalist",
+      "date": "2017-08",
+      "title": "MIT Solve finalist",
+      "detail": "For “Simple Algae Food Replicators”.",
+      "url": "https://solve.mit.edu/solutions/924",
+      "role": "spira"
+    },
+    {
+      "id": "igem-judge",
+      "date": "2017-11",
+      "title": "Judges iGEM, ten years after first trying to join",
+      "detail": "Turned down by a team as a teenager, he was invited to Boston as a judge.",
+      "url": "https://thatmre.medium.com/10-years-to-igem-abb205afbb2a"
+    },
+    {
+      "id": "techbuzz-dc",
+      "date": "2018-02",
+      "title": "Pitches at TechBuzz in Washington, D.C.",
+      "detail": "Spira was one of 18 startups selected. It had three full-time staff and was selling a countertop tank for growing spirulina at home.",
+      "url": "https://annandaletoday.com/local-entrepreneur-finds-success-with/",
+      "role": "spira"
+    },
+    {
+      "id": "foodbytes-chicago",
+      "date": "2019-10",
+      "title": "Pitches at Rabobank’s FoodBytes! in Chicago",
+      "detail": "One of 15 startups, by then using CRISPR to make a more stable blue pigment from spirulina.",
+      "url": "https://www.foodnavigator.com/Article/2019/11/05/WATCH-We-want-Spira-to-be-the-Willy-Wonka-of-algae/",
+      "role": "spira"
+    },
+    {
+      "id": "spira-los-angeles",
+      "date": "2019-11",
+      "title": "Spira moves to Los Angeles to set up a pilot plant",
+      "detail": "The plant was to process spirulina grown by partners around the world.",
+      "url": "https://www.foodnavigator.com/Article/2019/11/05/WATCH-We-want-Spira-to-be-the-Willy-Wonka-of-algae/",
+      "role": "spira"
+    },
+    {
+      "id": "provisional-patents",
+      "date": "2019-11",
+      "title": "Three provisional patents filed",
+      "url": "https://www.foodnavigator.com/Article/2019/11/05/WATCH-We-want-Spira-to-be-the-Willy-Wonka-of-algae/",
+      "role": "spira"
+    },
+    {
+      "id": "coronavirus-guide",
+      "date": "2020-03",
+      "title": "Writes “Coronavirus: How You Can Help”",
+      "detail": "A plain-language guide to masks, hoarding and testing capacity, with links for scientists who wanted to volunteer.",
+      "url": "https://thatmre.medium.com/coronavirus-how-you-can-help-884faa3b48fe"
+    },
+    {
+      "id": "3cbio-mit-solve",
+      "date": "2020-06",
+      "title": "3C Bio’s shipping-container lab design goes to MIT Solve",
+      "detail": "Forty-foot containerised labs built around pipetting robots and RT-qPCR instruments.",
+      "url": "https://solve.mit.edu/solutions/27999",
+      "role": "3cbio"
+    },
+    {
+      "id": "3cbio-demo-day",
+      "date": "2020-07",
+      "title": "3C Bio pitches at a COVID accelerator’s public demo day",
+      "detail": "One of twelve startups selected from 2,500 applicants.",
+      "url": "https://impactalpha.com/demo-day-for-a-covid-focused-accelerator-opens-to-the-public/",
+      "role": "3cbio"
+    },
+    {
+      "id": "moon-algae-crowdfund",
+      "date": "2020-08",
+      "title": "Crowdfunds “Growing edible algae on the Moon”",
+      "detail": "The campaign raised $2,957 against a $1,769 goal to test fresh spirulina as crew food on a simulated lunar mission.",
+      "url": "https://experiment.com/projects/growing-edible-algae-on-the-moon"
+    },
+    {
+      "id": "nsf-sbir",
+      "date": "2020-09",
+      "title": "National Science Foundation SBIR Phase I award",
+      "detail": "For metabolic engineering of cyanobacteria to make a more stable dye.",
+      "url": "https://www.sbir.gov/awards/178078",
+      "role": "spira"
+    },
+    {
+      "id": "ramen-profitable",
+      "date": "2020-09",
+      "title": "Writes that Spira has reached ramen-profitability",
+      "url": "https://thatmre.medium.com/the-27-club-c4ac7866c393",
+      "role": "spira"
+    },
+    {
+      "id": "hi-seas",
+      "date": "2020-09",
+      "title": "Two weeks on a simulated Moon",
+      "detail": "He joined an analog lunar mission at the HI-SEAS habitat on a volcano in Hawaii, growing spirulina as crew food.",
+      "url": "https://experiment.com/projects/growing-edible-algae-on-the-moon"
+    },
+    {
+      "id": "grid110",
+      "date": "2021-07",
+      "title": "Spira, now based in San Pedro, joins Grid110",
+      "detail": "One of 15 startups in the Los Angeles accelerator’s 21st cohort.",
+      "url": "https://dot.la/grid110-2653760338.html",
+      "role": "spira"
+    },
+    {
+      "id": "tcs-pitch-for-purpose",
+      "date": "2021-11",
+      "title": "Wins TCS Pitch for Purpose",
+      "detail": "For carbon-negative dyes made from spirulina sourced from small farms. More than 200 entrepreneurs took part.",
+      "url": "https://indiebio.co/spira-take-first-place-in-tata-consultancy-service-tcs-pitch-for-purpose-2021/",
+      "role": "spira"
+    },
+    {
+      "id": "container-labs",
+      "date": "2022-10",
+      "title": "Starts designing standardised shipping-container labs",
+      "detail": "In an essay on running a lab like a restaurant kitchen, he described labs that can be packed up and moved.",
+      "url": "https://thatmre.medium.com/the-lab-is-a-kitchen-80998d8db078",
+      "role": "spira"
+    },
+    {
+      "id": "extreme-tech-challenge",
+      "date": "2023-03",
+      "title": "Top-16 finalist in the Extreme Tech Challenge marine tech contest",
+      "detail": "For a CRISPR technique that makes a stable, bio-based blue pigment.",
+      "url": "https://extremetechchallenge.org/news/marine-tech-startup-innovation-challenge-top-16-startups/",
+      "role": "spira"
+    },
+    {
+      "id": "super-slime-me",
+      "date": "2023-04",
+      "title": "Crowdfunds “Super Slime Me”",
+      "detail": "A month on an all-algae diet, funded at $9,822 against a $4,213 goal.",
+      "url": "https://experiment.com/projects/super-slime-me-a-month-of-living-on-an-all-algae-diet"
+    },
+    {
+      "id": "algae-week",
+      "date": "2023-08",
+      "title": "Eats only algae for a week and publishes the data",
+      "detail": "Newly moved to San Francisco, he lived on algae and water for a week as a trial run for the month.",
+      "url": "https://elliotroth.com/writing/i-lived-on-an-all-algae-diet-for-a-week-and-didnt-die/"
+    },
+    {
+      "id": "cellsius",
+      "date": "2024-08",
+      "title": "Cellsius, a community biolab in San Francisco, is up and running",
+      "url": "https://teamfuturism.substack.com/p/inside-a-community-biolab",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "happy-noggin",
+      "date": "2024-10",
+      "title": "Builds Happy Noggin in 24 hours",
+      "detail": "A low-cost EEG headset that answers with light and sound, built with two teammates at a hackathon. It got an honorable mention.",
+      "url": "https://elliotroth.com/writing/happy-noggin/"
+    },
+    {
+      "id": "allograft",
+      "date": "2024-10",
+      "title": "Publishes “allograft”, poems written nine years earlier",
+      "detail": "A second collection, “litany”, followed that December.",
+      "url": "https://elliotroth.com/writing/"
+    },
+    {
+      "id": "wetware-meetup",
+      "date": "2024-12",
+      "title": "Hosts the first Monthly Wetware Meetup",
+      "detail": "A demo night at the lab that became a monthly series. He presented his own project on enzymes that break down a landmine explosive.",
+      "url": "https://luma.com/wetware1",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "htgaa-bootcamp",
+      "date": "2025-02",
+      "title": "Teaches the MIT “How To Grow Almost Anything” bio bootcamp",
+      "url": "https://elliotroth.substack.com/p/20250209-20250216-week-recap",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "told-to-move",
+      "date": "2025-03",
+      "title": "The lab is told to leave its space",
+      "detail": "The city zoning commission said it had to move out. The same week he decided to rename Cellsius as Biopunk.",
+      "url": "https://elliotroth.substack.com/p/weekly-update-030225-030925",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "frontier-tower",
+      "date": "2025-04",
+      "title": "Moves the whole lab into Frontier Tower",
+      "detail": "Volunteers carried it into the tower on Market Street, where it reopened as Biopunk Lab.",
+      "url": "https://elliotroth.substack.com/p/weekly-update-0415-0421",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "biopunk-unconference",
+      "date": "2025-05",
+      "title": "Runs the first Biopunk (un)Conference",
+      "detail": "Thirty-three speakers, about twenty volunteers and close to 200 people, organised in a month.",
+      "url": "https://elliotroth.substack.com/p/weekly-update-0428-0505",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "fifty-members",
+      "date": "2025-06",
+      "title": "The lab passes 50 members and hosts its first hackathon",
+      "url": "https://elliotroth.substack.com/p/weekly-update-0616-0623",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "coral-in-bali",
+      "date": "2025-07",
+      "title": "Tries to 3D-print coral scaffolds in Bali",
+      "detail": "He hauled a ceramic printer through five airports. Cement jammed it twice before a mix with local volcanic sand worked.",
+      "url": "https://elliotroth.substack.com/p/weekly-update-0711-0727"
+    },
+    {
+      "id": "haus-first-companies",
+      "date": "2025-09",
+      "label": "Fall 2025",
+      "title": "First Haus Fund companies",
+      "detail": "The fund’s portfolio lists its earliest group as three San Francisco companies.",
+      "url": "https://haus.fund/portfolio",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "analog-atlas",
+      "date": "2026",
+      "title": "Maps every analog astronaut site he can document",
+      "detail": "Seventy-nine sites in 34 countries, each scored on how well it stands in for the Moon or Mars.",
+      "url": "https://elliotroth.com/research/analog-atlas/"
+    },
+    {
+      "id": "venus-rerun",
+      "date": "2026",
+      "title": "Reruns the claimed signs of life in Venus’s clouds",
+      "detail": "Using only public data, he re-tested five claims and reported that none holds up as a detection.",
+      "url": "https://elliotroth.com/research/"
+    },
+    {
+      "id": "invalidated",
+      "date": "2026-02",
+      "title": "Tells the story of Spira’s end on stage",
+      "detail": "At an evening called “Invalidated: Tales from the Biotech Trenches”.",
+      "url": "https://luma.com/bits-and-bio-event-invalid-hypotheses",
+      "role": "spira"
+    },
+    {
+      "id": "residency-summer",
+      "date": "2026-06",
+      "title": "The Biopunk Residency summer cohort moves in",
+      "url": "https://luma.com/biopunk-residency-kickoff",
+      "role": "biopunk-community"
+    },
+    {
+      "id": "biopunk-2050",
+      "date": "2026-08",
+      "title": "“Biopunk 2050” showcase at Mabuhay Gardens",
+      "detail": "Each company in the cohort staged a demonstration of the world in 2050 if its science works.",
+      "url": "https://luma.com/biopunk-s26-showcase",
+      "role": "haus"
+    },
+    {
+      "id": "cellhaus-kobe",
+      "date": "2026-09",
+      "title": "CellHaus opens in Kobe, Japan",
+      "detail": "A live-in residency for cell, gene and longevity therapy, built with Kobe University.",
+      "url": "https://haus.fund/cellhaus",
+      "role": "haus"
+    },
+    {
+      "id": "haus-47",
+      "date": "2026-12",
+      "title": "Haus Fund I counts 47 companies",
+      "detail": "In five groups across San Francisco and Kobe.",
+      "url": "https://haus.fund/portfolio",
+      "role": "haus"
+    }
+  ]
+}
