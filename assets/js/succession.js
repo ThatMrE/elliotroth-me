@@ -1018,9 +1018,11 @@
     var th = lerp(PH, (PW / TILES) * (src.height / src.width) * 1.9, e);
     var cols = Math.ceil(PW / tw / 2) + 1, rows = Math.ceil(PH / th) + 1;
     pctx.imageSmoothingEnabled = true;
+    /* One tile is centred on the plane, so that top-down it sits exactly over
+       the viewport: a drag at a point on screen has to inoculate that point. */
     for (var r = 0; r < rows; r++) {
-      for (var cI = -cols; cI < cols; cI++) {
-        pctx.drawImage(src, PW / 2 + cI * tw, PH - (r + 1) * th, tw + 0.6, th + 0.6);
+      for (var cI = -cols; cI <= cols; cI++) {
+        pctx.drawImage(src, (PW - tw) / 2 + cI * tw, PH - (r + 1) * th, tw + 0.6, th + 0.6);
       }
     }
   }

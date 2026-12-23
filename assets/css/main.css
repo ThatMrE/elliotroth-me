@@ -83,6 +83,8 @@
   --plate-alpha: 93%;
   --plate: color-mix(in srgb, var(--bg) var(--plate-alpha), transparent);
   --edge: clamp(10px, 2.4vw, 32px);
+  /* The open stretch of world above every section, the first included. */
+  --gap: clamp(180px, 46vh, 460px);
 
   color-scheme: dark;
 }
@@ -332,8 +334,10 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
 
 .sec {
   width: min(var(--maxw), calc(100% - 2 * var(--edge)));
-  /* Between sections the page opens onto the world for most of a screen. */
-  margin: 0 auto clamp(180px, 46vh, 460px);
+  /* Every section, the first included, has most of a screen of open world
+     above it. The gap goes on top so the hero does not run straight into
+     "whoami" at the fold. */
+  margin: var(--gap) auto 0;
   padding: clamp(44px, 8vh, 96px) var(--gutter);
   background: var(--plate);
   border: 1px solid var(--line-soft);
@@ -589,7 +593,7 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
 
 /* ---------- FOOTER -------------------------------------------------- */
 
-.foot { border-top: 1px solid var(--line-soft); padding: clamp(48px,8vh,90px) var(--gutter); }
+.foot { margin-top: var(--gap); border-top: 1px solid var(--line-soft); padding: clamp(48px,8vh,90px) var(--gutter); }
 .foot__inner { max-width: var(--maxw); margin-inline: auto; }
 .foot__name { font-size: 1.3rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -.02em; }
 .foot__links { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1.4rem; }
