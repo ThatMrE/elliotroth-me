@@ -89,6 +89,23 @@ need(contrast(root['ink-3'], '#020806'), 4.5, '--ink-3 on terminal base #020806'
 need(contrast(root['ink-3'], mix('#05100d', '#ffffff', 0.94)), 4.5, '--ink-3 on 94% HUD scrim over white');
 need(contrast(root['ink-2'], mix('#05100d', '#ffffff', 0.86)), 4.5, '--ink-2 on 86% link-pill scrim over white');
 
+/* ---- plates over the world ----
+   Sections are read through a plate laid over a canvas that draws plants,
+   blooms and spores at close to full strength. Worst case, the brightest
+   thing the garden can draw sits directly behind the smallest muted label. */
+const plateMatch = block(':root').match(/--plate-alpha:\s*([0-9.]+)%/);
+if (!plateMatch) fails.push('missing --plate-alpha on :root');
+else {
+  const alpha = parseFloat(plateMatch[1]) / 100;
+  for (const [name, tok] of [['bench', root], ['moon', moon]]) {
+    for (const behind of ['algae', 'amber', 'ink', 'cherry']) {
+      const plate = mix(tok.bg, tok[behind], alpha);
+      need(contrast(tok['ink-3'], plate), 4.5, `${name} --ink-3 on plate over --${behind}`);
+      need(contrast(tok['ink-2'], plate), 4.5, `${name} --ink-2 on plate over --${behind}`);
+    }
+  }
+}
+
 const sel = css.match(/::selection\s*\{[^}]*background:\s*(#[0-9a-fA-F]{6})/);
 const moonSel = css.match(/html\[data-mode="moon"\]\s*::selection\s*\{[^}]*background:\s*(#[0-9a-fA-F]{6})/);
 if (!sel || !moonSel) fails.push('missing ::selection background');
@@ -131,7 +148,7 @@ for (const m of js.matchAll(/font-size:\s*([^;'"]+)/g)) {
   if (px < 12 - 0.01) fails.push(`JS font-size ${raw} resolves to ${px.toFixed(2)}px`);
 }
 
-const interesting = notes.filter((n) => /ink-3|line on|--bar |pressed|scrim|selection|contaminated/.test(n));
+const interesting = notes.filter((n) => /ink-3|line on|--bar |pressed|scrim|selection|contaminated|plate/.test(n));
 console.log(interesting.join('\n'));
 console.log(`\n${notes.length} ratios checked, type floor 12px.`);
 if (fails.length) {

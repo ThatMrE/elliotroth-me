@@ -8,6 +8,7 @@
   var state = { od: 0.02, passage: 1, moon: false, contaminated: false, seen: {}, fed: 0 };
   var els = {};
   var listeners = [];
+  var epoch = { text: '', name: 'under the lens', stage: 'top-down', year: null, complexity: 0 };
 
   var PHASES = [
     { at: 0.00, name: 'lag phase' },
@@ -20,7 +21,7 @@
   ];
 
   var UNLOCKS = [
-    { at: 0.15, id: 'terminal',  note: 'bench terminal online — press / to open it' },
+    { at: 0.15, id: 'terminal',  note: 'bench terminal online — press / or tap >_ to open it' },
     { at: 0.60, id: 'moon',      note: 'moon mode available — lunar regolith palette' },
     { at: 1.20, id: 'contam',    note: 'stationary phase. the terminal will now accept `contaminate`, if you are curious' }
   ];
@@ -83,6 +84,12 @@
     }
   }
 
+  /* Both things that take their colours from the page. */
+  function recolour() {
+    if (global.Petri) global.Petri.repalette();
+    if (global.Succession) global.Succession.repalette();
+  }
+
   function announce(msg, tone) {
     if (global.Bench && global.Bench.print) global.Bench.print(msg, tone || 't-ok');
   }
@@ -120,6 +127,7 @@
       els.value = document.getElementById('hud-value');
       els.fill = document.getElementById('hud-fill');
       els.phase = document.getElementById('hud-phase');
+      els.epoch = document.getElementById('hud-epoch');
       paint();
       return state;
     },
@@ -145,7 +153,7 @@
       if (state.od < 0.60) return false;
       state.moon = !!on;
       paint(); save();
-      if (global.Petri) global.Petri.repalette();
+      recolour();
       return true;
     },
     toggleMoon: function () { return api.setMoon(!state.moon); },
@@ -154,7 +162,8 @@
       if (on && state.od < 1.20) return false;
       state.contaminated = !!on;
       paint(); save();
-      if (global.Petri) { global.Petri.contaminate(state.contaminated); global.Petri.repalette(); }
+      if (global.Petri) global.Petri.contaminate(state.contaminated);
+      recolour();
       return true;
     },
     /* Passage the culture: dilute back into fresh medium, keep the count. */
@@ -164,14 +173,23 @@
       state.seen = {};
       state.contaminated = false;
       paint(); save();
-      if (global.Petri) { global.Petri.reseed(); global.Petri.repalette(); }
+      if (global.Petri) global.Petri.reseed();
+      recolour();
       return state.passage;
     },
     reset: function () {
       state = { od: 0.02, passage: 1, moon: false, contaminated: false, seen: {}, fed: 0 };
       paint(); save();
-      if (global.Petri) { global.Petri.reseed(); global.Petri.repalette(); }
+      if (global.Petri) global.Petri.reseed();
+      recolour();
     },
+    /* Where the scroll has put the clock. Read-only state for the meter and
+       the terminal: it is not saved, because it is a place on the page. */
+    setEpoch: function (e) {
+      epoch = e;
+      if (els.epoch) els.epoch.textContent = e.stage === 'top-down' ? e.name : (e.text === 'before' ? e.name : e.text + ' · ' + e.name);
+    },
+    epoch: function () { return epoch; },
     onChange: function (fn) { listeners.push(fn); }
   };
 

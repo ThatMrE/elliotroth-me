@@ -7,10 +7,10 @@
     "end": null,
     "current": true,
     "kind": "venture",
-    "tagline": "A fund backing sci-fi biotech projects, run alongside the Biopunk Accelerator Program.",
+    "tagline": "A fund backing sci-fi biotech projects, run alongside the Haus Accelerator Program.",
     "highlights": [
       "Runs the Haus Fund, investing in sci-fi biotech projects at the earliest stage",
-      "Operates alongside the Biopunk Accelerator Program and its residency"
+      "Operates alongside the Haus Accelerator Program and its residency"
     ],
     "url": null,
     "tags": [
@@ -24,11 +24,11 @@
   {
     "id": "biopunk-community",
     "org": "Biopunk Community",
-    "role": "Founder + General Partner",
+    "role": "Founder + President",
     "start": "2024-04",
     "end": null,
     "current": true,
-    "kind": "venture",
+    "kind": "nonprofit",
     "tagline": "Enabling access to scientific tools of discovery for economic opportunity.",
     "highlights": [
       "Creating the Haus Fund to invest in scifi biotech projects",

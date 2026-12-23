@@ -97,5 +97,473 @@
     "year": 2026,
     "url": null,
     "visibility": "private"
+  },
+  {
+    "id": "free-radicals",
+    "name": "Free Radicals",
+    "kind": "tool",
+    "blurb": "A browser extension that keeps social feeds closed until you publish something. Posting buys a timed window, and the longer the post, the longer the window.",
+    "year": 2026,
+    "url": "https://free-radicals.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "kereitsu",
+    "name": "Kereitsu",
+    "kind": "tool",
+    "blurb": "Starts a mastermind circle: finds the hour everyone shares, picks a rhythm and sends the invite.",
+    "year": 2026,
+    "url": "https://kereitsu.org",
+    "visibility": "public"
+  },
+  {
+    "id": "biopunk-news",
+    "name": "Biopunk News",
+    "kind": "tool",
+    "blurb": "A community-ranked feed of biotech, synthetic biology, gene editing and DIYbio news.",
+    "year": 2026,
+    "url": "https://biopunknews.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "pitch-fight-club",
+    "name": "Pitch Fight Club",
+    "kind": "tool",
+    "blurb": "Upload a pitch deck and a no-mercy biotech investor reads every slide and scores it across ten rounds.",
+    "year": 2026,
+    "url": "https://fightclub.haus.fund",
+    "visibility": "public"
+  },
+  {
+    "id": "paperscraper3000",
+    "name": "PaperScraper3000",
+    "kind": "tool",
+    "blurb": "Scans bioRxiv by category, ranks the preprints against the topics you set, and drafts a newsletter from what it finds.",
+    "year": 2026,
+    "url": "https://unique-madeleine-e18686.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "biotech-skill-tree",
+    "name": "Synthetic Biology Skill Tree",
+    "kind": "tool",
+    "blurb": "A project-based synthetic biology curriculum, from a sterile bench to a purified protein, with protocols, videos, kits and an open dependency map.",
+    "year": 2026,
+    "url": "https://biotech-skill-tree.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "btradar",
+    "name": "btradar",
+    "kind": "tool",
+    "blurb": "A Web Bluetooth scanner that pairs a phone with PineBuds Pro earbuds and locks onto one Bluetooth device, so you can find it by hot-and-cold audio.",
+    "year": 2026,
+    "url": "https://btradar-scanner.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "ultrasonic-mode",
+    "name": "Ultrasonic Mode",
+    "kind": "tool",
+    "blurb": "A real-time near-ultrasonic frequency shifter for the PineBuds Pro open firmware, written up as a spec.",
+    "year": 2026,
+    "url": "https://ultrasonic-mode.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "analog-atlas",
+    "name": "The Analog Atlas",
+    "kind": "research",
+    "blurb": "A map of analog astronaut mission sites worldwide, each scored for fidelity on eight criteria.",
+    "year": 2026,
+    "url": "https://atlas.elliotroth.com",
+    "visibility": "public"
+  },
+  {
+    "id": "venus-cloud-evidence",
+    "name": "Venus cloud evidence",
+    "kind": "research",
+    "blurb": "What Venus’s clouds are made of, layer by layer, and five claimed signs of life rerun on their own public data. None survives as a detection.",
+    "year": 2026,
+    "url": "https://venus-cloud-evidence.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "global-biolab-atlas",
+    "name": "Global Biolab Atlas",
+    "kind": "research",
+    "blurb": "A living atlas of DIYbio, community biotech and open science labs worldwide, open to submissions.",
+    "year": 2026,
+    "url": "https://global-biolab-atlas.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "popup-cities-map",
+    "name": "Pop-up Cities Map",
+    "kind": "research",
+    "blurb": "An interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026: live, upcoming and past.",
+    "year": 2026,
+    "url": "https://popupcitiesmap.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "biotech-capital-map",
+    "name": "Early-Stage Biotech Capital Map",
+    "kind": "research",
+    "blurb": "An open directory of the earliest financing for biotech founders: grants, accelerators, pre-seed and seed funds, venture studios, fellowships, angels and prizes.",
+    "year": 2026,
+    "url": "https://biopunkvc.com",
+    "visibility": "public"
+  },
+  {
+    "id": "ea-organization-map",
+    "name": "EA Organization Map",
+    "kind": "research",
+    "blurb": "An interactive map of Effective Altruism funders, the organizations they fund and the people behind the grants.",
+    "year": 2026,
+    "url": "https://ea-funding-map.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "residency-map",
+    "name": "Hacker House & Startup Residency Map",
+    "kind": "research",
+    "blurb": "A world map of hacker houses, startup residencies, coliving and cohousing.",
+    "year": 2026,
+    "url": "https://startup-residency-map.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "project-phosphorus",
+    "name": "Project Phosphorus",
+    "kind": "research",
+    "blurb": "A mission concept for a crewed flight to the clouds of Venus: built in orbit, flown in four months, and lived in fifty kilometres up, where the air is room temperature.",
+    "year": 2026,
+    "url": "https://phosphorus.space",
+    "visibility": "public"
+  },
+  {
+    "id": "crab-lab",
+    "name": "Crab Lab",
+    "kind": "site",
+    "blurb": "Open-source lab designs at every scale, from a freeze-dried lab-in-a-box for a desk to a solar shipping-container lab for the field, with an open bill of materials.",
+    "year": 2026,
+    "url": "https://crablaboratory.com",
+    "visibility": "public"
+  },
+  {
+    "id": "cellsius",
+    "name": "Cellsius",
+    "kind": "site",
+    "blurb": "A shop and learning path for hands-on molecular biology: follow the skill tree, then get the kits, equipment and reagents that teach each skill.",
+    "year": 2026,
+    "url": "https://cellsius.org",
+    "visibility": "public"
+  },
+  {
+    "id": "biopunk-lab",
+    "name": "Biopunk Lab",
+    "kind": "site",
+    "blurb": "The open-access community biolab in San Francisco.",
+    "year": 2026,
+    "url": "https://biopunklab.com",
+    "visibility": "public"
+  },
+  {
+    "id": "biopunk-hackathons",
+    "name": "Biopunk Lab hackathons",
+    "kind": "site",
+    "blurb": "Wet-lab hackathons where anyone can walk into a BSL-1 lab, run an experiment and win prizes, with a playbook for hosting your own.",
+    "year": 2026,
+    "url": "https://biopunk.io",
+    "visibility": "public"
+  },
+  {
+    "id": "human-enhancement-biohackathon",
+    "name": "Human Enhancement Biohackathon",
+    "kind": "site",
+    "blurb": "An eight-day biohackathon at Frontier Tower in San Francisco, August 1–8, 2026, on systems that expand human capability.",
+    "year": 2026,
+    "url": "https://human-enhancement-biohackathon.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "biological-frontier-foundation",
+    "name": "Biological Frontier Foundation",
+    "kind": "site",
+    "blurb": "A foundation for biological civil liberties: genetic privacy, health data sovereignty and bodily autonomy.",
+    "year": 2026,
+    "url": "https://biologicalfrontierfoundation.org",
+    "visibility": "public"
+  },
+  {
+    "id": "emergence-institute",
+    "name": "Emergence Institute",
+    "kind": "site",
+    "blurb": "The Red Horizon Fellowship: write the biotech disaster that has not happened yet, red-team it, and build the fix in the lab.",
+    "year": 2026,
+    "url": "https://emergence.institute",
+    "visibility": "public"
+  },
+  {
+    "id": "aileron-games",
+    "name": "Aileron Games",
+    "kind": "site",
+    "blurb": "A studio for scientific games and novel interfaces: particle physics, molecular biology, geometry, a biopunk tarot and the machinery of drug approval, all learned by playing.",
+    "year": 2026,
+    "url": "https://aileron.games",
+    "visibility": "public"
+  },
+  {
+    "id": "happy-noggin",
+    "name": "Happy Noggin",
+    "kind": "site",
+    "blurb": "Experimental wearable hardware that pairs EEG sensing with pulsed light and sound. Not a medical device.",
+    "year": 2026,
+    "url": "https://happynogg.in",
+    "visibility": "public"
+  },
+  {
+    "id": "weji",
+    "name": "Weji",
+    "kind": "site",
+    "blurb": "A laser-cut birch spirit board with a walnut planchette. It answers in emoji.",
+    "year": 2026,
+    "url": "https://wejiboard.com",
+    "visibility": "public"
+  },
+  {
+    "id": "toothpencil",
+    "name": "Toothpencil",
+    "kind": "site",
+    "blurb": "A plastic-free miswak stick you sharpen instead of replace.",
+    "year": 2026,
+    "url": "https://toothpencil.com",
+    "visibility": "public"
+  },
+  {
+    "id": "polygenik",
+    "name": "Polygenik",
+    "kind": "site",
+    "blurb": "A biotech art collective that stages the experiments culture is too polite to run.",
+    "year": 2026,
+    "url": "https://polygenik.com",
+    "visibility": "public"
+  },
+  {
+    "id": "off-center",
+    "name": "Off Center",
+    "kind": "site",
+    "blurb": "A week of art, music and building in twelve empty lots in Cleveland, planned for August 2028.",
+    "year": 2026,
+    "url": "https://gooff.center",
+    "visibility": "public"
+  },
+  {
+    "id": "whimsycon",
+    "name": "WhimsyCon 2026",
+    "kind": "site",
+    "blurb": "A weekend festival at Frontier Tower in San Francisco: costume parades, a clown academy and fire art.",
+    "year": 2026,
+    "url": "https://whimsyconsf.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "mr-e",
+    "name": "MR. E",
+    "kind": "site",
+    "blurb": "A musical identity in four faces: ska-punk, psytrance, drum and bass, and comedic science rap.",
+    "year": 2026,
+    "url": "https://thatmre.com",
+    "visibility": "public"
+  },
+  {
+    "id": "crows-nest-tiki",
+    "name": "Crow’s Nest Tiki",
+    "kind": "site",
+    "blurb": "The site for a space pirate tiki rooftop bar in San Francisco, where Danger Zone plays when you order a Jet Pilot.",
+    "year": 2026,
+    "url": "https://crowsnesttiki.com",
+    "visibility": "public"
+  },
+  {
+    "id": "nic-cage-film-fest",
+    "name": "Nicolas Cage Film Festival",
+    "kind": "toy",
+    "blurb": "“Dying of Old Cage”: a one-night vampire double feature in San Francisco, Vampire’s Kiss and Renfield.",
+    "year": 2026,
+    "url": "https://niccagefilmfest.com",
+    "visibility": "public"
+  },
+  {
+    "id": "taco-bell-triathlon",
+    "name": "Taco Bell Triathlon",
+    "kind": "toy",
+    "blurb": "An unofficial triathlon from Pacifica to Mission Bay: a 1.5 km swim, a 40 km ride, a 10 km run and six Taco Bells.",
+    "year": 2026,
+    "url": "https://tacobelltriathlon.com",
+    "visibility": "public"
+  },
+  {
+    "id": "lawnchair-larry",
+    "name": "Lawnchair Larry Half Marathon",
+    "kind": "toy",
+    "blurb": "The second annual San Pedro Lawnchair Larry memorial fun run. 13.4 miles.",
+    "year": 2026,
+    "url": "https://lawnchairlarry.org",
+    "visibility": "public"
+  },
+  {
+    "id": "costco-century",
+    "name": "The Costco Century",
+    "kind": "toy",
+    "blurb": "A hundred-mile ride from Oakland to San Francisco by way of every Costco in the Bay Area, fuelled by free samples.",
+    "year": 2026,
+    "url": "https://costco-century.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "muppet-genomics",
+    "name": "Muppet Genomics Lab",
+    "kind": "toy",
+    "blurb": "An unofficial, playful study of Muppet genetics: build a puppet creature in 3D and breed it, or read the field guide to seventy years of Henson lineages.",
+    "year": 2026,
+    "url": "https://muppet-genetics.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "sane-asylum",
+    "name": "Sane Asylum Presents...",
+    "kind": "toy",
+    "blurb": "A first album, recorded in high school. Stream it, then live-code a pattern the room reacts to.",
+    "year": 2026,
+    "url": "https://sane-asylum.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "sociovia",
+    "name": "Sociovia",
+    "kind": "toy",
+    "blurb": "Bar games for people who haven’t met yet: same WiFi, no app, no accounts.",
+    "year": 2026,
+    "url": "https://sociovia.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "wetware-arcana",
+    "name": "Wetware Arcana",
+    "kind": "toy",
+    "blurb": "A biopunk tarot: seventy-eight painted plates, with suits of plasmids, flasks, pipettes and colonies.",
+    "year": 2026,
+    "url": "https://wetware-arcana.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "seastar-m2",
+    "name": "SEA*STAR M2",
+    "kind": "research",
+    "blurb": "Five days living in an undersea habitat in Key Largo in March 2027, as part of an analog astronaut mission: biology lab work on the seafloor, with every dataset released openly.",
+    "year": 2026,
+    "url": "https://seastar-m2.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "ouroboros",
+    "name": "Ouroboros",
+    "kind": "research",
+    "blurb": "A pre-registered, single-subject self-experiment in continuous monitoring and on-body dosing of two peptides, with the methods, data and code published openly.",
+    "year": 2026,
+    "url": "https://ouroboros-dose.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "primary",
+    "name": "Primary",
+    "kind": "site",
+    "blurb": "CRISPR-engineered spirulina that makes heat-stable natural pigments for food and cosmetics.",
+    "year": 2026,
+    "url": "https://primary-algae-site.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "fathomm",
+    "name": "FATHOMM",
+    "kind": "site",
+    "blurb": "Luxury 24-hour medical voyages from San Francisco into international waters, for gene and peptide therapies. The site takes a waitlist.",
+    "year": 2026,
+    "url": "https://fathomm.org",
+    "visibility": "public"
+  },
+  {
+    "id": "temple-lab",
+    "name": "Temple Lab",
+    "kind": "site",
+    "blurb": "An analytical chemistry lab and a religious community on one bench: certified analyses for businesses and researchers, anonymous testing for individuals.",
+    "year": 2026,
+    "url": "https://templelab.org",
+    "visibility": "public"
+  },
+  {
+    "id": "the-endlings",
+    "name": "The Endlings: Aphrodite Awakes",
+    "kind": "site",
+    "blurb": "Book one of a science fiction series. On Venus the cities float, the doors breathe, and seeing the wrong thing gets you thrown over the side.",
+    "year": 2026,
+    "url": "https://the-endlings.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "bootstrapping-biotech",
+    "name": "Bootstrapping Biotech",
+    "kind": "site",
+    "blurb": "A book in progress: the 90-day biotech accelerator in paper form, a week-by-week companion for scientists who want to build a company without waiting for permission.",
+    "year": 2026,
+    "url": "https://bootstrapping-biotech.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "cellhaus",
+    "name": "CellHaus",
+    "kind": "site",
+    "blurb": "A live-in residency for cell, gene and longevity therapy founders, inside the Kobe Biomedical Innovation Cluster in Japan.",
+    "year": 2026,
+    "url": "https://haus.fund/cellhaus",
+    "visibility": "public"
+  },
+  {
+    "id": "testhaus-london",
+    "name": "Testhaus London",
+    "kind": "site",
+    "blurb": "A 90-day live-work house in London for scientists building AI-driven diagnostics, planned for summer 2027.",
+    "year": 2026,
+    "url": "https://testhaus-london.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "biorefinery-no-1",
+    "name": "Biorefinery No. 1",
+    "kind": "site",
+    "blurb": "A proposed Haus residency in Cleveland, Ohio, for founders working on bioremediation.",
+    "year": 2026,
+    "url": "https://biorefinery-no-1.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "brainhaus",
+    "name": "Brainhaus",
+    "kind": "site",
+    "blurb": "A live-work residency in Baltimore for people building neural devices, brain-organoid systems and neuro-software.",
+    "year": 2026,
+    "url": "https://brainhaus-baltimore.netlify.app",
+    "visibility": "public"
+  },
+  {
+    "id": "half-bad",
+    "name": "Half Bad",
+    "kind": "site",
+    "blurb": "The site of Half Bad, an eight-piece two-tone ska band from Coventry: tour dates, merch and the record.",
+    "year": 2026,
+    "url": "https://half-bad.netlify.app",
+    "visibility": "public"
   }
 ]

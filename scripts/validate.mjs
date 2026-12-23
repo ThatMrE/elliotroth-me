@@ -149,6 +149,63 @@ eachRecord('workbench', load('workbench'), (r, where) => {
   if (!isYear(r.year)) errors.push(`${where} needs a plausible year`);
 });
 
+/* ---- timeline: dated events, and the eras the background is staged in ----
+   Events are the chronology under "impact": things that happened that are not
+   themselves a role (those live in data/work.json and are not repeated here).
+   Eras are not shown as headings anywhere. They tell succession.js which year
+   the world behind the page turns from one form to the next, so `stage` is a
+   fixed vocabulary and the years have to run in order. */
+const STAGES = ['microbe', 'mycelium', 'seed', 'plant', 'forest'];
+const timeline = load('timeline');
+if (timeline) {
+  if (!Array.isArray(timeline.eras) || !timeline.eras.length) {
+    errors.push('data/timeline.json: "eras" must be a non-empty array');
+  } else {
+    let prev = null, prevStage = -1;
+    const seenEra = new Set();
+    timeline.eras.forEach((e, i) => {
+      const where = `data/timeline.json eras[${i}]`;
+      for (const k of ['id', 'name']) {
+        if (!isStr(e[k])) errors.push(`${where} needs a non-empty "${k}"`);
+      }
+      if (seenEra.has(e.id)) errors.push(`${where} duplicates id "${e.id}"`);
+      seenEra.add(e.id);
+      if (!STAGES.includes(e.stage)) errors.push(`${where} stage must be one of: ${STAGES.join(', ')}`);
+      else if (STAGES.indexOf(e.stage) <= prevStage) errors.push(`${where} stages must run in order: ${STAGES.join(' → ')}`);
+      else prevStage = STAGES.indexOf(e.stage);
+      if (!isMonth(e.from)) errors.push(`${where} from must be YYYY or YYYY-MM`);
+      else if (prev !== null && String(e.from) <= String(prev)) errors.push(`${where} starts before the era above it ends`);
+      else prev = e.from;
+    });
+  }
+  if (!Array.isArray(timeline.events)) {
+    errors.push('data/timeline.json: "events" must be an array');
+  } else {
+    const seenEv = new Set();
+    const roleIds = new Set((load('work') || []).map((r) => r.id));
+    timeline.events.forEach((e, i) => {
+      const where = `data/timeline.json events[${i}]`;
+      if (!isStr(e.id)) errors.push(`${where} needs an id`);
+      else if (seenEv.has(e.id)) errors.push(`${where} duplicates id "${e.id}"`);
+      else seenEv.add(e.id);
+      if (typeof e.date !== 'string' || !/^\d{4}(-\d{2}){0,2}$/.test(e.date)) {
+        errors.push(`${where} date must be YYYY, YYYY-MM or YYYY-MM-DD`);
+      } else if (+e.date.slice(0, 4) > new Date().getFullYear()) {
+        errors.push(`${where} is dated in the future`);
+      }
+      if (!isStr(e.title)) errors.push(`${where} needs a title`);
+      if (e.detail !== undefined && !isStr(e.detail)) errors.push(`${where} "detail" must be a non-empty string when present`);
+      /* `label` is what is shown when the source dates something by season
+         ("Fall 2025") — `date` still has to say where it sorts. */
+      if (e.label !== undefined && !isStr(e.label)) errors.push(`${where} "label" must be a non-empty string when present`);
+      /* A dated claim about a person needs somewhere to check it. */
+      if (!isUrl(e.url)) errors.push(`${where} needs a source url — an undated or unsourced event does not belong here`);
+      if (e.needsCheck !== undefined && typeof e.needsCheck !== 'boolean') errors.push(`${where} "needsCheck" must be a boolean`);
+      if (e.role !== undefined && !roleIds.has(e.role)) errors.push(`${where} role "${e.role}" is not an id in data/work.json`);
+    });
+  }
+}
+
 /* ---- changelog ---- */
 const log = load('changelog');
 if (log) {

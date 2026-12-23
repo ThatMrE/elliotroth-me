@@ -1,6 +1,10 @@
-/* petri.js — Gray-Scott reaction-diffusion running in the hero.
-   It is a real simulation: two chemicals, U and V, diffusing and reacting.
-   Seeded like a four-quadrant streak plate. Drag to inoculate. */
+/* petri.js — Gray-Scott reaction-diffusion: the culture everything else
+   grows out of. It is a real simulation: two chemicals, U and V, diffusing
+   and reacting. Seeded like a four-quadrant streak plate. Drag to inoculate.
+
+   The canvas it draws into is a small off-screen buffer. succession.js
+   paints that buffer onto the ground, flat while you are looking down the
+   microscope and tiled out to the horizon once the camera has dropped. */
 (function (global) {
   'use strict';
 
@@ -12,6 +16,8 @@
   var running = false, raf = null, reduced = false, contaminated = false;
   var params = { f: 0.0545, k: 0.0620, dA: 1.0, dB: 0.5, dt: 1.0, steps: 6 };
   var pointer = { down: false, x: 0, y: 0 };
+  var view = null;                  // the element the pointer is measured against
+  var density = { od: 0.02, stage: 0 };
 
   function clampInt(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v | 0; }
 
@@ -162,17 +168,19 @@
   }
 
   function toGrid(e) {
-    var r = canvas.getBoundingClientRect();
+    var r = view ? { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
     var cx = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
     var cy = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
     pointer.x = clampInt(cx / r.width * W, 0, W - 1);
     pointer.y = clampInt(cy / r.height * H, 0, H - 1);
   }
 
-  function bindPointer() {
-    var host = canvas.parentElement || canvas;
+  function bindPointer(host) {
+    host = host || canvas.parentElement || canvas;
     host.addEventListener('pointerdown', function (e) {
       if (e.target.closest && e.target.closest('a,button,kbd')) return;
+      /* Only while the dish is what you are looking at. */
+      if (view && document.documentElement.dataset.stage && document.documentElement.dataset.stage !== 'top-down') return;
       pointer.down = true; toGrid(e); blob(pointer.x, pointer.y, 4, 0.9, contaminated);
       if (global.Culture) global.Culture.feed(0.012, 'inoculate');
       if (!running && !reduced) api.resume();
@@ -183,21 +191,23 @@
   }
 
   var api = {
-    init: function (el) {
+    init: function (el, opts) {
       canvas = el;
+      opts = opts || {};
+      view = opts.fullscreen ? true : null;
       if (!canvas || !canvas.getContext) return false;
       ctx = canvas.getContext('2d', { alpha: false });
       if (!ctx) return false;
       reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      var rect = canvas.getBoundingClientRect();
+      var rect = view ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
       var aspect = (rect.height || 700) / (rect.width || 1200);
       var w = clampInt(window.innerWidth < 700 ? 120 : 180, 80, 200);
       var h = clampInt(w * aspect, 60, 220);
       allocate(w, h);
       buildPalette();
       seedStreakPlate();
-      bindPointer();
+      bindPointer(opts.host);
 
       if (reduced) {
         for (var i = 0; i < 900; i++) step();
@@ -212,12 +222,19 @@
     resume: function () { if (running || reduced) return; running = true; raf = requestAnimationFrame(frame); },
     isRunning: function () { return running; },
     repalette: function () { buildPalette(); if (!running) draw(); },
-    /* Density shifts the feed/kill point: sparse spots -> dense coral -> mitosis. */
-    setDensity: function (od) {
-      var t = Math.min(1, Math.max(0, od / 1.6));
+    /* Density shifts the feed/kill point: sparse spots -> dense coral -> mitosis.
+       The reader feeds it (OD), and so does time: by the forest the ground
+       is a thicker mat than the plate it started as. Same range either way. */
+    setDensity: function (od) { density.od = od; api.retune(); },
+    setStage: function (s) { density.stage = Math.min(1, Math.max(0, s)); api.retune(); },
+    retune: function () {
+      var t = Math.min(1, Math.max(0, (density.od + 0.7 * density.stage) / 1.6));
       params.f = 0.0300 + 0.0280 * t;
       params.k = 0.0590 + 0.0070 * t;
     },
+    /* Under the lens it runs flat out; as ground it only needs to simmer. */
+    setSteps: function (n) { params.steps = Math.max(1, Math.min(8, n | 0)); },
+    canvas: function () { return canvas; },
     contaminate: function (on) {
       contaminated = !!on;
       if (on) {

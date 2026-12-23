@@ -4,7 +4,7 @@
   'use strict';
 
   var DATA = {};
-  var FILES = ['profile', 'work', 'artifacts', 'workbench', 'press', 'awards', 'talks', 'teaching', 'writing', 'communities', 'changelog'];
+  var FILES = ['profile', 'work', 'artifacts', 'workbench', 'press', 'awards', 'talks', 'teaching', 'writing', 'communities', 'changelog', 'timeline'];
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -106,6 +106,46 @@
         return '<span class="trait" data-class="' + esc(g.class) + '">' + esc(g.trait) + '</span>';
       }).join('');
     }
+  }
+
+  /* ---------- chronology ----------
+     Dated events from data/timeline.json, newest first, under "impact". Roles
+     are not repeated here — they are the list above. */
+
+  function decYear(v) {
+    if (v == null || v === '') return null;
+    var q = String(v).split('-');
+    /* A bare year is "some time that year": file it after the dated months. */
+    return q[1] ? +q[0] + (+q[1] - 1) / 12 + (q[2] ? (+q[2] - 1) / 365 : 0) : +q[0] + 0.95;
+  }
+
+  function renderChronology() {
+    var host = document.getElementById('chron');
+    var tl = DATA.timeline && !Array.isArray(DATA.timeline) ? DATA.timeline : {};
+    if (!host) return;
+    var rows = (tl.events || []).map(function (e) { return { e: e, y: decYear(e.date) }; })
+      .filter(function (r) { return r.y != null; })
+      .sort(function (a, b) { return b.y - a.y; });
+    if (!rows.length) {
+      var head = host.previousElementSibling;
+      if (head && head.classList.contains('subhead')) head.hidden = true;
+      host.hidden = true;
+      return;
+    }
+    host.innerHTML = rows.map(function (r) {
+      var e = r.e, url = safeUrl(e.url);
+      return '<li class="chron__row">'
+        + '<span class="chron__when">' + esc(e.label || monthYear(e.date)) + '</span>'
+        + '<span class="chron__what">'
+        + '<span class="chron__title">' + esc(e.title) + '</span>'
+        + (e.detail ? '<span class="chron__detail">' + esc(e.detail) + '</span>' : '')
+        + (url ? '<a class="chron__src" href="' + esc(url) + '" rel="noopener noreferrer" data-id="' + esc(e.id) + '">source</a>' : '')
+        + '</span></li>';
+    }).join('');
+    host.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a[data-id]');
+      if (a && global.Culture) global.Culture.feed(0.02, 'chron:' + a.getAttribute('data-id'));
+    });
   }
 
   /* ---------- impact over time: a timeline you scrub ----------
@@ -238,9 +278,19 @@
     }
 
     input.addEventListener('input', function () {
-      apply(+input.value / 1000);
+      var t = +input.value / 1000;
+      apply(t);
+      /* Scrubbing the chart scrubs the garden with it. */
+      if (global.Succession) global.Succession.hold(t >= 0.999 ? null : yearAt(X0 + t * (X1 - X0)));
       if (global.Culture) global.Culture.feed(0.02, 'scrub');
     });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting && global.Succession) global.Succession.hold(null);
+        });
+      }).observe(host);
+    }
     apply(1);
 
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -279,6 +329,11 @@
     var li = document.querySelector('.role[data-id="' + CSS.escape(id) + '"]');
     if (!li) return;
     if (!li.classList.contains('is-open')) li.querySelector('.role__btn').click();
+    /* The role may be behind the "more roles" toggle. */
+    if (li.classList.contains('is-extra') && COLLAPSED.roles) {
+      var more = document.querySelector('.more[data-for="roles"]');
+      if (more) more.click();
+    }
     li.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
   }
 
@@ -339,7 +394,7 @@
   }
 
 
-  /* ---------- in vitro (built with Claude) ---------- */
+  /* ---------- in vitro ---------- */
 
   var wbFilter = 'all';
 
@@ -585,6 +640,7 @@
     boot: function () {
       return fetchAll().then(function () {
         renderProfile();
+        renderChronology();
         renderRoles();
         renderCurve();
         renderArtifacts();
@@ -595,12 +651,15 @@
 
         /* Lead with what is current; everything else is one click away. */
         collapse('roles', 5, 'roles');
+        collapse('chron', 8, 'entries');
         collapse('artifacts', 6, 'things');
         collapse('workbench', 6, 'pieces');
         collapse('press', 8, 'items');
         collapse('awards-list', 6, 'awards');
         collapse('talks', 8, 'talks');
         collapse('communities', 12, 'communities');
+
+        if (global.Succession) global.Succession.setData(DATA);
 
         return DATA;
       });

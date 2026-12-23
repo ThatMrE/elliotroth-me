@@ -77,6 +77,15 @@
   --maxw: 1180px;
   --r: 10px;
 
+  /* The page is read through plates laid over a moving world. At 93% a plate
+     keeps --ink-3 above 4.5:1 with the brightest thing the garden draws
+     directly behind it. scripts/contrast.mjs checks that number. */
+  --plate-alpha: 93%;
+  --plate: color-mix(in srgb, var(--bg) var(--plate-alpha), transparent);
+  --edge: clamp(10px, 2.4vw, 32px);
+  /* The open stretch of world above every section, the first included. */
+  --gap: clamp(180px, 46vh, 460px);
+
   color-scheme: dark;
 }
 
@@ -148,6 +157,37 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
 }
 .skip:focus { left: 8px; top: 8px; outline: 2px solid var(--ink); outline-offset: 2px; }
 
+/* ---------- WORLD ---------------------------------------------------
+   Fixed behind everything. Sky, then the culture laid out as ground, then
+   whatever has grown on it. succession.js moves all three; none of it takes
+   a pointer event, and none of it is content. */
+
+.world {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 0;
+  height: 100vh; height: 100lvh;
+  overflow: hidden; pointer-events: none;
+  background: var(--bg);
+  contain: strict;
+}
+.world__sky {
+  position: absolute; left: 0; right: 0; top: 0; height: 0; opacity: 0;
+  background: linear-gradient(to bottom,
+    var(--bg) 0%,
+    color-mix(in srgb, var(--algae-dim) 6%, var(--bg)) 58%,
+    color-mix(in srgb, var(--algae-dim) 19%, var(--bg)) 100%);
+}
+.world__plane { position: absolute; inset: 0; overflow: hidden; }
+#ground {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  opacity: .72;
+  backface-visibility: hidden;
+}
+.world__garden { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.hero, main, .foot { position: relative; z-index: 1; }
+
 /* ---------- HERO ---------------------------------------------------- */
 
 .hero {
@@ -158,14 +198,6 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
   padding: 14vh var(--gutter) 12vh;
   overflow: hidden;
   isolation: isolate;
-}
-#dish {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  z-index: -2;
-  display: block;
-  opacity: .72;
-  touch-action: pan-y;
 }
 .hero__vignette {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -301,12 +333,18 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
 /* ---------- SECTIONS ------------------------------------------------ */
 
 .sec {
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding: clamp(72px, 11vh, 132px) var(--gutter);
-  border-top: 1px solid var(--line-soft);
+  width: min(var(--maxw), calc(100% - 2 * var(--edge)));
+  /* Every section, the first included, has most of a screen of open world
+     above it. The gap goes on top so the hero does not run straight into
+     "whoami" at the fold. */
+  margin: var(--gap) auto 0;
+  padding: clamp(44px, 8vh, 96px) var(--gutter);
+  background: var(--plate);
+  border: 1px solid var(--line-soft);
+  border-radius: 22px;
   scroll-margin-top: 1.25rem;
 }
+
 .sec__head { margin-bottom: 2.75rem; }
 .sec h2 {
   font-size: clamp(1.85rem, 4.4vw, 2.85rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 .55rem; font-weight: 700;
@@ -555,7 +593,7 @@ sub, sup { font-size: 0.75rem; line-height: 0; }
 
 /* ---------- FOOTER -------------------------------------------------- */
 
-.foot { border-top: 1px solid var(--line-soft); padding: clamp(48px,8vh,90px) var(--gutter); }
+.foot { margin-top: var(--gap); border-top: 1px solid var(--line-soft); padding: clamp(48px,8vh,90px) var(--gutter); }
 .foot__inner { max-width: var(--maxw); margin-inline: auto; }
 .foot__name { font-size: 1.3rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -.02em; }
 .foot__links { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1.4rem; }
@@ -692,7 +730,7 @@ html[data-contaminated="true"] .hero__name { animation: jitter 6s steps(2) infin
   .hero { padding-bottom: 18vh; }
 }
 
-/* ---------- IN VITRO (built with Claude) ---------------------------- */
+/* ---------- IN VITRO ----------------------------------------------- */
 
 .workbench { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 14px; }
 .workbench .wb[hidden] { display: none; }
@@ -899,4 +937,78 @@ html[data-contaminated="true"] .hero__name { animation: jitter 6s steps(2) infin
     --line-soft: #626670;
     --bar: #8fd4ff;
   }
+}
+
+/* ---------- CHRONOLOGY + FIELD KEY ---------------------------------- */
+
+.chron { list-style: none; margin: 0; padding: 0; max-width: 54rem; }
+.chron__row {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem;
+  padding: .95rem 0; border-bottom: 1px solid var(--line-soft);
+}
+.chron__when { font-family: var(--mono); font-size: var(--text-meta); color: var(--ink-3); letter-spacing: .04em; padding-top: .22rem; font-variant-numeric: tabular-nums; }
+.chron__what { display: grid; gap: .3rem; min-width: 0; justify-items: start; }
+.chron__title { font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.chron__detail { color: var(--ink-2); font-size: var(--text-small); line-height: 1.5; text-wrap: pretty; }
+.chron__src {
+  font-family: var(--mono); font-size: var(--text-meta); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3); padding: .3rem 0; min-height: 1.75rem;
+  text-decoration-color: var(--line);
+}
+.chron__src:hover { color: var(--accent); text-decoration-color: var(--accent); }
+@media (max-width: 720px) { .chron__row { grid-template-columns: 1fr; gap: .15rem; } }
+
+/* How to read what grows behind the page. It lives in the footer: the
+   metaphor is a backdrop, and the page does not need it explained up front. */
+.key {
+  list-style: none; margin: 0 0 1.6rem; padding: 0;
+  display: grid; gap: .45rem;
+  font-family: var(--mono); font-size: var(--text-label); color: var(--ink-2); line-height: 1.5;
+  max-width: 68ch;
+}
+.key li { display: grid; grid-template-columns: 1.4rem 1fr; align-items: start; gap: .5rem; }
+.key i { display: block; justify-self: center; }
+.key__plant { width: 3px; height: 14px; margin-top: .14rem; background: var(--accent); border-radius: 2px 2px 0 0; }
+.key__bloom { width: 9px; height: 9px; margin-top: .36rem; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--amber) 26%, transparent); }
+.key__spore { width: 6px; height: 6px; margin-top: .48rem; border-radius: 50%; background: var(--ink); }
+.key__tree { width: 11px; height: 11px; margin-top: .3rem; border-radius: 50% 50% 45% 45%; background: var(--algae-dim); }
+
+.hud__epoch {
+  grid-column: 1 / -1; font-size: var(--text-meta); letter-spacing: .06em;
+  color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.foot { background: var(--plate); }
+
+/* ---------- TOUCH + SMALL SCREENS ----------------------------------- */
+
+/* A vertical swipe on the hero scrolls the page; a sideways one, or a tap,
+   reaches the dish. */
+.hero { touch-action: pan-y; }
+
+/* Say what the hand can actually do. There is no "/" key on a phone, and a
+   drag there is a scroll. */
+.hint--coarse { display: none; }
+@media (pointer: coarse) {
+  .hint--fine, .hint--keys { display: none; }
+  .hint--coarse { display: inline; }
+}
+
+/* The meter gained a line. On the narrowest phones keep it and its buttons
+   on screen rather than letting them run off the edge. */
+.hud { max-width: calc(100vw - 16px); }
+.hud__meter { min-width: 0; }
+.hud__epoch { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 400px) {
+  .hud { right: 8px; bottom: 8px; gap: 5px; }
+  .hud__epoch { letter-spacing: 0; }
+}
+
+.chron__src { display: inline-flex; align-items: center; }
+
+/* On a phone the hero is taller than the screen and the meter sits over its
+   last lines. Start the type a little higher so the hint clears it. */
+@media (max-width: 620px) {
+  .hero { padding-top: 9vh; }
+  .hero__eyebrow { margin-bottom: 1.1rem; }
+  .hero__links { margin-bottom: 1.6rem; }
 }

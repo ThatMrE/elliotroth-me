@@ -75,8 +75,16 @@
 <body>
 <a class="skip" href="#whoami">Skip to content</a>
 
+<!-- The world behind the page. Decorative: every fact it draws is also in
+     the text. #dish is the simulation's buffer; #ground paints it as terrain. -->
+<div class="world" id="world" aria-hidden="true">
+  <div class="world__sky" id="sky"></div>
+  <div class="world__plane" id="plane"><canvas id="ground" width="16" height="16"></canvas></div>
+  <canvas class="world__garden" id="garden" width="16" height="16"></canvas>
+  <canvas id="dish" width="180" height="112" hidden></canvas>
+</div>
+
 <header class="hero" id="top">
-  <canvas id="dish" width="1440" height="900" aria-hidden="true"></canvas>
   <div class="hero__vignette" aria-hidden="true"></div>
   <div class="hero__inner">
     <p class="hero__eyebrow"><span class="blip" aria-hidden="true"></span> live culture &middot; passage <span data-bind="passage">1</span></p>
@@ -84,7 +92,7 @@
     <p class="hero__strap" data-bind="strapline"></p>
     <p class="hero__objective" data-bind="objective"></p>
     <ul class="hero__links" data-bind="links"></ul>
-    <p class="hero__hint"><kbd>drag</kbd> the dish to inoculate it &middot; press <kbd>/</kbd> for the bench terminal</p>
+    <p class="hero__hint"><span class="hint--fine"><kbd>drag</kbd> the dish to inoculate it</span><span class="hint--coarse"><kbd>tap</kbd> the dish to seed it</span> &middot; <kbd>scroll</kbd> to let it grow<span class="hint--keys"> &middot; press <kbd>/</kbd> for the bench terminal</span></p>
   </div>
   <a class="hero__scroll" href="#whoami" aria-label="Scroll to content"><span aria-hidden="true"></span></a>
 </header>
@@ -115,6 +123,8 @@
     </div>
     <div class="curve" id="curve"></div>
     <ol class="roles" id="roles"></ol>
+    <h3 class="subhead">Chronology <span class="subhead__note">what happened and when, each line linked to where it is on record</span></h3>
+    <ol class="chron" id="chron"></ol>
   </section>
 
   <section id="built" class="sec" data-rail="built">
@@ -128,7 +138,7 @@
   <section id="invitro" class="sec" data-rail="invitro">
     <div class="sec__head">
       <h2><span class="sec__idx">04</span> in vitro</h2>
-      <p class="sec__sub">Tools, playbooks and audits grown outside the organism &mdash; built with Claude, in use. <span class="count" id="wb-count"></span></p>
+      <p class="sec__sub">Tools, playbooks, maps, sites and side experiments grown outside the organism. <span class="count" id="wb-count"></span></p>
     </div>
     <div class="filters" id="wb-filters" role="group" aria-label="Filter by kind"></div>
     <div class="workbench" id="workbench"></div>
@@ -185,6 +195,12 @@
   <div class="foot__inner">
     <p class="foot__name">Elliot Roth</p>
     <ul class="foot__links" data-bind="links"></ul>
+    <ul class="key" aria-label="How to read what grows behind the page">
+      <li><i class="key__plant" aria-hidden="true"></i> each plant is a role, planted the month it began and as tall as the mark it left</li>
+      <li><i class="key__bloom" aria-hidden="true"></i> anything amber is an award</li>
+      <li><i class="key__spore" aria-hidden="true"></i> each drifting spore is something written or recorded about the work</li>
+      <li><i class="key__tree" aria-hidden="true"></i> the tree line is the communities that share the medium</li>
+    </ul>
     <p class="foot__fine">Cultured in the open. Data lives in <code>/data</code>; the agent that tends it lives in <code>.github/</code>.</p>
   </div>
 </footer>
@@ -195,6 +211,7 @@
     <span class="hud__value" id="hud-value">0.02</span>
     <span class="hud__bar"><i id="hud-fill"></i></span>
     <span class="hud__phase" id="hud-phase">lag phase</span>
+    <span class="hud__epoch" id="hud-epoch">under the lens</span>
   </button>
   <div class="hud__buttons">
     <button type="button" id="btn-term" class="hud__btn" aria-expanded="false" aria-controls="terminal" aria-label="Open bench terminal" title="Bench terminal (/)">&gt;_</button>
@@ -218,6 +235,7 @@
 
 <script src="assets/js/petri.js"></script>
 <script src="assets/js/culture.js"></script>
+<script src="assets/js/succession.js"></script>
 <script src="assets/js/render.js"></script>
 <script src="assets/js/terminal.js"></script>
 <script src="assets/js/main.js"></script>
