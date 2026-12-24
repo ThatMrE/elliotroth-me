@@ -22,6 +22,29 @@
     "impactNote": "a fund for sci-fi biotech built on the Biopunk Community's labs, residency and grants; young, so scored on what is in place rather than on outcomes"
   },
   {
+    "id": "primary",
+    "org": "Primary",
+    "role": "Founder",
+    "start": "2026",
+    "end": null,
+    "current": true,
+    "kind": "venture",
+    "tagline": "Engineering spirulina to replace petrochemicals, starting with color.",
+    "highlights": [
+      "Grew out of Spira and a decade of algae cultivation and product development",
+      "CRISPR-engineered spirulina that makes a blue pigment stable to 85°C and pH 3.5, where ordinary phycocyanin breaks down",
+      "Offers samples of Primary Blue to food, cosmetics and supplement makers"
+    ],
+    "url": "https://primary-algae-site.netlify.app",
+    "tags": [
+      "algae",
+      "pigments",
+      "CRISPR"
+    ],
+    "impact": 35,
+    "impactNote": "carries Spira's pigment work into a new company; young, so scored on what is in place: an engineered heat-stable blue, and samples on offer"
+  },
+  {
     "id": "biopunk-community",
     "org": "Biopunk Community",
     "role": "Founder + President",

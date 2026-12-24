@@ -477,15 +477,6 @@
     "visibility": "public"
   },
   {
-    "id": "primary",
-    "name": "Primary",
-    "kind": "site",
-    "blurb": "CRISPR-engineered spirulina that makes heat-stable natural pigments for food and cosmetics.",
-    "year": 2026,
-    "url": "https://primary-algae-site.netlify.app",
-    "visibility": "public"
-  },
-  {
     "id": "fathomm",
     "name": "FATHOMM",
     "kind": "site",

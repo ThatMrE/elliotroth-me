@@ -3,6 +3,14 @@
   "lastRunBy": "session",
   "entries": [
     {
+      "date": "2026-12-24",
+      "agent": "session",
+      "summary": "Added Primary as a current role (Founder, from 2026) and took its entry out of in vitro so it is listed once.",
+      "added": [
+        "work:primary"
+      ]
+    },
+    {
       "date": "2026-12-23",
       "agent": "session",
       "summary": "Removed the fund and accelerator tags from the Biopunk Community.",
