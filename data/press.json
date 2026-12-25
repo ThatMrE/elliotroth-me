@@ -217,7 +217,7 @@
     "title": "Venture Creation Competition: finding the next big business idea",
     "outlet": "VCU News",
     "url": "https://news.vcu.edu/article/venture_creation_competition_finding_the_next_big_business_idea",
-    "year": 2015,
+    "year": 2014,
     "type": "article",
     "about": [
       "VCU"
@@ -626,5 +626,29 @@
       "DeSci"
     ],
     "needsCheck": true
+  },
+  {
+    "id": "bizsense-vcc-2015",
+    "title": "Onions and mushrooms sweep VCU startup contest",
+    "outlet": "Richmond BizSense",
+    "url": "https://richmondbizsense.com/2015/04/21/onions-and-mushrooms-sweep-vcu-startup-contest/",
+    "year": 2015,
+    "type": "article",
+    "about": [
+      "Indie Lab RVA",
+      "ViV Design Group",
+      "VCU"
+    ]
+  },
+  {
+    "id": "bizsense-vcc-2014",
+    "title": "VCU students cash in on winning ideas",
+    "outlet": "Richmond BizSense",
+    "url": "https://richmondbizsense.com/2014/04/28/vcu-students-cash-in-on-winning-ideas/",
+    "year": 2014,
+    "type": "article",
+    "about": [
+      "VCU"
+    ]
   }
 ]
