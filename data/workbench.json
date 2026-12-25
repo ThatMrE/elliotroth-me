@@ -547,14 +547,5 @@
     "year": 2026,
     "url": "https://brainhaus-baltimore.netlify.app",
     "visibility": "public"
-  },
-  {
-    "id": "half-bad",
-    "name": "Half Bad",
-    "kind": "site",
-    "blurb": "The site of Half Bad, an eight-piece two-tone ska band from Coventry: tour dates, merch and the record.",
-    "year": 2026,
-    "url": "https://half-bad.netlify.app",
-    "visibility": "public"
   }
 ]

@@ -155,7 +155,9 @@
 
   function renderCurve() {
     var host = document.getElementById('curve');
-    var roles = (DATA.work || []).slice().sort(function (a, b) {
+    /* Only roles that carry a score can be placed on an impact axis. One
+       without is still in the list below; it is just not plotted. */
+    var roles = (DATA.work || []).filter(function (r) { return Number.isFinite(r.impact); }).sort(function (a, b) {
       return String(a.start).localeCompare(String(b.start));
     });
     if (!host || !roles.length) return;

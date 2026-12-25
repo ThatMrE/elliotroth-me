@@ -3,6 +3,12 @@
   "lastRunBy": "session",
   "entries": [
     {
+      "date": "2026-12-25",
+      "agent": "session",
+      "summary": "Removed Half Bad from in vitro. Removed Primary's impact score, which was an estimate; the role stays in the list and is left off the chart.",
+      "added": []
+    },
+    {
       "date": "2026-12-24",
       "agent": "session",
       "summary": "Added Primary as a current role (Founder, from 2026) and took its entry out of in vitro so it is listed once.",

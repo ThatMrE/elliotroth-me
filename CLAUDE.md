@@ -80,7 +80,8 @@ the terminal's `succession` command and four lines of key in the footer.
 What it draws is the corpus, so adding data changes the picture:
 
 - a plant is a role in `work.json` — planted at `start`, height from `impact`,
-  dormant after `end`
+  dormant after `end`. `impact` is optional: a role without one is listed but
+  left off the chart, and its plant gets a middling height
 - anything amber is an award in `awards.json`
 - a drifting spore is a press item in `press.json`
 - the tree line is `communities.json`
