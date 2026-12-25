@@ -417,6 +417,7 @@
     orgs = [];
     var depths = [0.62, 0.86, 0.36, 0.74, 0.22, 0.94, 0.5, 0.3, 0.8, 0.44];
     roles.forEach(function (x, i) {
+      /* an unscored role still gets a plant, at a middling height */
       var w = x.w, impact = Number.isFinite(w.impact) ? w.impact : 40;
       var rank = roles.length > 1 ? i / (roles.length - 1) : 0.5;
       var when = (x.birth - first) / spanAll;

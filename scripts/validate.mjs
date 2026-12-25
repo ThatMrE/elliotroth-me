@@ -78,10 +78,16 @@ eachRecord('work', load('work'), (r, where) => {
   if (!Array.isArray(r.highlights)) errors.push(`${where} needs a "highlights" array`);
   /* Impact drives the y axis of the chart, so it must be a real number on a
      fixed scale, and the reasoning must travel with it. */
-  if (!Number.isFinite(r.impact) || r.impact < 0 || r.impact > 100) {
-    errors.push(`${where} needs an "impact" score between 0 and 100`);
+  /* A role may go unscored: it is then listed but left off the chart. A score
+     that is given must be real, and must say what earned it. */
+  if (r.impact !== undefined && r.impact !== null) {
+    if (!Number.isFinite(r.impact) || r.impact < 0 || r.impact > 100) {
+      errors.push(`${where} "impact" must be a score between 0 and 100, or left out`);
+    }
+    if (!isStr(r.impactNote)) errors.push(`${where} has an "impact" score, so it needs an "impactNote" saying what earns it`);
+  } else if (r.impactNote !== undefined && r.impactNote !== null) {
+    errors.push(`${where} has an "impactNote" but no "impact" score`);
   }
-  if (!isStr(r.impactNote)) errors.push(`${where} needs an "impactNote" saying what earns that score`);
   /* Optional: a logo file under assets/logos/, painted monochrome via CSS mask. */
   if (r.logo !== undefined && r.logo !== null && !/^assets\/logos\/[\w.-]+$/.test(r.logo)) {
     errors.push(`${where} logo must be a path like "assets/logos/name.svg"`);
