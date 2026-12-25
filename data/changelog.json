@@ -5,6 +5,16 @@
     {
       "date": "2026-12-25",
       "agent": "session",
+      "summary": "The 2015 Venture Creation Competition award links to press about the 2015 contest instead of the 2014 one, and that contest is in the chronology. Added two Richmond BizSense pieces and refiled the VCU News article under 2014, the year it was published.",
+      "added": [
+        "press:bizsense-vcc-2015",
+        "press:bizsense-vcc-2014",
+        "timeline:vcc-2015"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "agent": "session",
       "summary": "Removed Half Bad from in vitro. Removed Primary's impact score, which was an estimate; the role stays in the list and is left off the chart.",
       "added": []
     },
